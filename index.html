@@ -199,7 +199,25 @@ dialog .x{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--fiel
 .lock form{all:unset;display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
 .lock .check input{margin:2px 0 0}
 #lockerr{min-height:1.5em;color:var(--bad);font-weight:700;margin:8px 0 0}
-#kitbody{display:none}
+#kitbody{display:none;scroll-margin-top:80px}
+.cyclewrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;margin:18px 0 30px}
+.cycle{position:relative;width:min(100%,460px);aspect-ratio:1;margin:0 auto}
+.cycle svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cymid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;font:800 clamp(15px,3.4vw,21px)/1.2 Rubik,sans-serif;color:var(--blue)}
+.cynode{position:absolute;width:30%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(120% 100% at 70% 20%,#1d3f86,var(--navy));color:#fff;border:3px solid var(--gold);box-shadow:0 14px 28px -16px rgba(15,35,80,.7);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6%;gap:4px}
+.cynode b{display:grid;place-items:center;width:clamp(24px,5vw,34px);height:clamp(24px,5vw,34px);border-radius:50%;background:var(--gold);color:#1b1503;font:800 clamp(13px,2.6vw,17px) Rubik,sans-serif}
+.cynode span{font:700 clamp(12px,2.6vw,16px)/1.2 Rubik,sans-serif;text-wrap:balance}
+.cylegend{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.cylegend li{display:flex;gap:14px;align-items:flex-start;background:var(--soft);border-radius:18px;padding:16px 18px;border-inline-start:4px solid var(--gold)}
+.cylegend li>b{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;font:800 16px Rubik,sans-serif}
+.cylegend h4{font-size:18px;margin:2px 0 4px}.cylegend p{margin:0;font-size:16px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:10px}
+.duocard{display:flex;flex-direction:column;align-items:flex-start;background:var(--navy);color:#fff;border-radius:24px;padding:clamp(20px,3vw,30px);border-top:5px solid var(--gold)}
+.duocard h3{color:#fff;font-size:22px}.duocard p{color:#d6e2fb}.duocard .eyebrow{color:var(--gold)}.duocard .note{color:#c8d6f3}
+.duocard .btn{margin-top:auto}
+.duocard #lockerr{color:#ffb4ab;margin:8px 0 0;min-height:0}
+.duocard :focus-visible{outline-color:var(--gold)}
+@media(max-width:760px){.cyclewrap,.duo{grid-template-columns:minmax(0,1fr)}}
 .kbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:22px 0 8px}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;flex:1 1 520px}
 .tabs button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 16px Assistant,sans-serif;cursor:pointer}
@@ -378,7 +396,7 @@ footer p{margin:12px auto 0}
 </div></section>
 
 <section class="band" id="kit"><div class="wrap">
- <span class="eyebrow">למחנכים בלבד</span>
+ <span class="eyebrow">למחנכים ולצוותי חינוך</span>
  <h2>ערכת המחנך לכיתות אגף שחר</h2>
  <p style="font:600 21px Assistant,sans-serif;color:var(--blue)">ידע מקצועי, ניסיון מהשטח וכלים יישומיים לעבודה חינוכית עם בני נוער בסיכון.</p>
  <p>הערכה מבוססת על עשור של ניסיון בהוראה, בחינוך ובליווי תלמידים במסגרות לנוער בסיכון, ומשלבת ידע מקצועי שנצבר לאורך השנים עם התנסות יומיומית בשטח.</p>
@@ -386,27 +404,40 @@ footer p{margin:12px auto 0}
  <p>מטרת הערכה היא להנגיש ידע וניסיון מקצועי, ליצור שפה חינוכית משותפת ולספק כלים סדורים לזיהוי מוקדם של מצבי סיכון, להתערבות מותאמת ולמעקב אחר התקדמות התלמידים.</p>
  <p>כל התכנים ניתנים לשימוש, להתאמה ולהטמעה בהתאם לצורכי הכיתה והתלמידים.</p>
  <h3 style="font-size:24px;margin-top:28px">שלושה שלבים מרכזיים: איתור, התערבות ומעקב</h3>
- <div class="phases">
-  <div><b>1</b><h4>איתור וזיהוי מוקדם</h4><p>זיהוי סימני סיכון, היעדרויות, קשיים לימודיים, חברתיים ורגשיים.</p></div>
-  <div><b>2</b><h4>התערבות ומתן מענה</h4><p>בניית תוכנית התערבות מותאמת, שיתוף גורמי המקצוע ויצירת רצף מענים לתלמיד.</p></div>
-  <div><b>3</b><h4>מעקב והערכה</h4><p>תיעוד התהליכים, בחינת אפקטיביות המענים ומעקב שוטף אחר התקדמות התלמיד.</p></div>
- </div>
- <div class="tool" id="tool" hidden>
-  <div class="tooltxt">
-   <span class="eyebrow">כלי למחנכים</span>
-   <h3>כוננות עם שחר: מחולל שקופיות לישיבות פדגוגיות</h3>
-   <p>מעלים את קובץ האקסל שהמורים מילאו, ומקבלים מצגת מוכנה לישיבה: סקירה כיתתית ושקופית לכל תלמיד. אחרי הישיבה מקבלים דף מסכם לכל תלמיד ושקופית התקדמות לבגרות.</p>
-   <p class="note" style="margin:0">הקבצים נקראים בדפדפן בלבד ולא נשמרים בשום מקום.</p>
+ <div class="cyclewrap">
+  <div class="cycle" role="img" aria-label="מעגל העבודה: איתור וזיהוי מוקדם, התערבות ומתן מענה, מעקב והערכה, וחוזר חלילה">
+   <svg viewBox="0 0 100 100" aria-hidden="true">
+    <defs><marker id="cyarr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e6a92e"/></marker></defs>
+    <circle cx="50" cy="50" r="36" fill="none" stroke="var(--line)" stroke-width=".6"/>
+    <g fill="none" stroke="#e6a92e" stroke-width="1.6" stroke-linecap="round" marker-end="url(#cyarr)">
+     <path d="M68 18.82A36 36 0 0 1 86 50"/><path d="M68 81.18A36 36 0 0 1 32 81.18"/><path d="M14 50A36 36 0 0 1 32 18.82"/>
+    </g>
+   </svg>
+   <div class="cymid">התלמיד<br>במרכז</div>
+   <div class="cynode" style="left:50%;top:15%"><b>1</b><span>איתור וזיהוי מוקדם</span></div>
+   <div class="cynode" style="left:80.3%;top:67.5%"><b>2</b><span>התערבות ומתן מענה</span></div>
+   <div class="cynode" style="left:19.7%;top:67.5%"><b>3</b><span>מעקב והערכה</span></div>
   </div>
-  <a class="btn gold" id="toollink" href="#" target="_blank" rel="noopener">למחולל השקופיות</a>
+  <ol class="cylegend">
+   <li><b>1</b><div><h4>איתור וזיהוי מוקדם</h4><p>זיהוי סימני סיכון, היעדרויות, קשיים לימודיים, חברתיים ורגשיים.</p></div></li>
+   <li><b>2</b><div><h4>התערבות ומתן מענה</h4><p>בניית תוכנית התערבות מותאמת, שיתוף גורמי המקצוע ויצירת רצף מענים לתלמיד.</p></div></li>
+   <li><b>3</b><div><h4>מעקב והערכה</h4><p>תיעוד התהליכים, בחינת אפקטיביות המענים ומעקב שוטף אחר התקדמות התלמיד, וחזרה לאיתור.</p></div></li>
+  </ol>
  </div>
- <div class="lock" id="lock">
-  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4"><rect x="12" y="28" width="40" height="28" rx="6"/><path d="M21 28v-8a11 11 0 0122 0v8"/><circle cx="32" cy="42" r="3" fill="currentColor"/></svg>
-  <div>
-   <h3>הערכה המלאה מיועדת למחנכים בלבד</h3>
-   <p style="margin:0">החומרים נועדו לשימוש מקצועי בעבודה עם תלמידים.</p>
-   <form id="lockf"><label class="check" style="flex:1 1 100%"><input type="checkbox" id="iam"><span><b>אני מחנך/ת</b> או איש/אשת חינוך, ואשתמש בחומרים לצורך עבודתי החינוכית.</span></label><button class="btn main" type="submit">כניסה לערכה</button></form>
+ <div class="duo">
+  <div class="duocard" id="lock">
+   <span class="eyebrow">ערכת המחנך</span>
+   <h3>כל הכלים, הנהלים וההודעות המוכנות</h3>
+   <p>תהליכי עבודה, תבניות ומענים חינוכיים לפי שלושת השלבים: איתור, התערבות ומעקב. פתוח לכולם, בלי הרשמה.</p>
+   <button class="btn gold" type="button" id="kitopen">למעבר לערכה בחינם</button>
    <p id="lockerr" role="alert"></p>
+  </div>
+  <div class="duocard" id="tool" hidden>
+   <span class="eyebrow">המחולל</span>
+   <h3>כוננות עם שחר: מחולל שקופיות לישיבות פדגוגיות</h3>
+   <p>מעלים את קובץ האקסל שהמורים מילאו, ומקבלים מצגת מוכנה לישיבה: סקירה כיתתית ושקופית לכל תלמיד. אחרי הישיבה מקבלים דף מסכם ושקופית התקדמות לבגרות.</p>
+   <a class="btn gold" id="toollink" href="#" target="_blank" rel="noopener">למעבר למחולל</a>
+   <p class="note" style="margin:10px 0 0">הקבצים נקראים בדפדפן בלבד ולא נשמרים בשום מקום.</p>
   </div>
  </div>
  <div id="kitbody">
@@ -653,9 +684,9 @@ const krender = () => {
 const openKit = async () => {
  try { KIT = await decryptKit("darkei-tal-shachar"); } catch(e) { $("lockerr").textContent = "לא הצלחנו לפתוח את הערכה. נסו לרענן את הדף."; return; }
  try { localStorage.setItem("dt-kit2", "1"); } catch(e){}
- kcur = KIT[0].id; $("lock").style.display = "none"; $("kitbody").style.display = "block"; krender();
+ kcur = KIT[0].id; $("kitbody").style.display = "block"; $("kitopen").textContent = "הערכה פתוחה למטה ↓"; krender();
 };
-$("lockf").addEventListener("submit", e => { e.preventDefault(); if (!$("iam").checked) { $("lockerr").textContent = "נא לאשר שאתם מחנכים כדי להיכנס."; return; } $("lockerr").textContent = ""; openKit(); });
+$("kitopen").addEventListener("click", async () => { $("lockerr").textContent = ""; if (!KIT) await openKit(); if (KIT) $("kitbody").scrollIntoView({behavior:"smooth", block:"start"}); });
 try { if (localStorage.getItem("dt-kit2")) openKit(); } catch(e){}
 $("ktabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; kcur = b.dataset.c; $("kq").value = ""; krender(); });
 $("ktabs").addEventListener("keydown", e => { if (!["ArrowLeft","ArrowRight"].includes(e.key)) return; const i = KIT.findIndex(c => c.id === kcur); kcur = KIT[(i + (e.key==="ArrowLeft"?1:-1) + KIT.length) % KIT.length].id; krender(); $("ktabs").querySelector(`[data-c=${kcur}]`).focus(); });
