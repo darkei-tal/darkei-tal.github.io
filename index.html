@@ -468,7 +468,7 @@ footer p{margin:12px auto 0}
   <h3>תמונות של תלמידים</h3>
   <p>תמונות מתפרסמות בגלריה רק עם טשטוש פנים, בלי פרטים מזהים, ורק לאחר אישור של ההורים או של בית הספר. אפשר לבקש בכל עת להסיר תמונה.</p>
   <h3>מה נשמר בדפדפן שלכם</h3>
-  <p>האתר שומר בדפדפן (localStorage) טיוטה של הטופס בלי שם, טלפון וכתובת, ונמחקת אחרי השליחה. בנוסף נשמר סימון שנכנסתם לערכת המחנך. האתר לא יוצר עוגיות משלו.</p>
+  <p>האתר שומר בדפדפן (localStorage) טיוטה של הטופס בלי שם, טלפון וכתובת, ונמחקת אחרי השליחה. האתר לא יוצר עוגיות משלו.</p>
   <h3>שירותים חיצוניים</h3>
   <p>הגופנים באתר נטענים מ-Google Fonts, ולכן כתובת ה-IP שלכם נחשפת לגוגל בעת הטעינה. האתר מתארח ב-GitHub Pages של GitHub, שעשויה לאסוף מידע טכני לפי מדיניות הפרטיות שלה.</p>
   <h3>זכויות שלכם</h3>
@@ -683,11 +683,10 @@ const krender = () => {
 };
 const openKit = async () => {
  try { KIT = await decryptKit("darkei-tal-shachar"); } catch(e) { $("lockerr").textContent = "לא הצלחנו לפתוח את הערכה. נסו לרענן את הדף."; return; }
- try { localStorage.setItem("dt-kit2", "1"); } catch(e){}
+ try { localStorage.removeItem("dt-kit2"); } catch(e){}
  kcur = KIT[0].id; $("kitbody").style.display = "block"; $("kitopen").textContent = "הערכה פתוחה למטה ↓"; krender();
 };
 $("kitopen").addEventListener("click", async () => { $("lockerr").textContent = ""; if (!KIT) await openKit(); if (KIT) $("kitbody").scrollIntoView({behavior:"smooth", block:"start"}); });
-try { if (localStorage.getItem("dt-kit2")) openKit(); } catch(e){}
 $("ktabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; kcur = b.dataset.c; $("kq").value = ""; krender(); });
 $("ktabs").addEventListener("keydown", e => { if (!["ArrowLeft","ArrowRight"].includes(e.key)) return; const i = KIT.findIndex(c => c.id === kcur); kcur = KIT[(i + (e.key==="ArrowLeft"?1:-1) + KIT.length) % KIT.length].id; krender(); $("ktabs").querySelector(`[data-c=${kcur}]`).focus(); });
 $("kq").addEventListener("input", () => KIT && krender());
