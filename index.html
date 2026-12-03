@@ -115,7 +115,7 @@ nav .give:hover{background:#f0b947}
 #bankbox dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 12px;margin:0 0 12px}
 #bankbox dt{color:var(--mute)}#bankbox dd{margin:0;font-weight:700}
 .buys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:34px 0 10px}
-.fside .buyshd{font-size:19px;margin:22px 0 0}.fside .buys{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px;margin:12px 0 0}.buys div{text-align:center;font-weight:600;font-size:15px}
+body:not(.reqpage) .reqform{display:none}body:not(.reqpage) #request .fwrap{grid-template-columns:minmax(0,1fr)}body:not(.reqpage) .fside{position:static}body:not(.reqpage) .fside .buys{grid-template-columns:repeat(6,minmax(0,1fr))}@media(max-width:600px){body:not(.reqpage) .fside .buys{grid-template-columns:repeat(3,minmax(0,1fr))}}.reqbtn{margin-top:6px}.reqback{display:none;font-weight:700;margin-top:10px}body.reqpage .reqbtn{display:none}body.reqpage .reqback{display:inline-block}body.reqpage main>*:not(#request){display:none}body.reqpage .dock{display:none!important}.fside .buyshd{font-size:19px;margin:22px 0 0}.fside .buys{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px;margin:12px 0 0}.buys div{text-align:center;font-weight:600;font-size:15px}
 .buys svg{display:block;width:54px;height:54px;margin:0 auto 6px;padding:10px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--blue)}
 .gal{margin-top:34px}
 .galhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -352,6 +352,8 @@ footer p{margin:12px auto 0}
   <h2>בקשת ציוד לכיתה</h2>
   <p>בכיתות אגף שחר ונוער בסיכון: ספרו לנו מה התלמידים שלכם צריכים. אנחנו רוכשים, ממתגים ושולחים בדואר.</p>
   <p>בתמורה נבקש תמונה של התלמידים עם הציוד, עם טשטוש פנים.</p>
+  <a class="btn gold reqbtn" href="request.html">למילוי טופס בקשת הציוד ←</a>
+  <a class="reqback" href="./">→ חזרה לעמוד הראשי</a>
   <h3 class="buyshd">מה אפשר לבקש?</h3>
   <div class="buys" aria-label="מה אפשר לבקש">
   <div><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="7" y="3" width="20" height="28" rx="3"/><path d="M11 8h12v6H11zM11 19h2M16 19h2M21 19h2M11 24h2M16 24h2M21 24h2"/></svg>מחשבון</div>
@@ -362,7 +364,7 @@ footer p{margin:12px auto 0}
   <div><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 20c0-8 6-13 13-13s13 5 13 13z"/><path d="M2 24h30"/></svg>לטיול</div>
  </div>
  </div>
- <div>
+ <div class="reqform">
  <form id="f" novalidate>
   <p id="closed" role="status">קבלת הבקשות תיפתח בימים הקרובים. אפשר כבר עכשיו לעבור על הטופס ולראות מה אפשר לבקש.</p>
   <fieldset><legend>פרטי המחנך/ת ובית הספר</legend>
