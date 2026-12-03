@@ -407,7 +407,25 @@ footer p{margin:12px auto 0}
 <section class="band" id="kit"><div class="wrap">
  <span class="eyebrow">למחנכים ולצוותי חינוך</span>
  <h2>ערכת המחנך לכיתות אגף שחר</h2>
- <p style="font:600 21px Assistant,sans-serif;color:var(--blue)">ידע מקצועי, ניסיון מהשטח וכלים יישומיים לעבודה חינוכית עם בני נוער בסיכון.</p>
+  <div class="duo">
+  <div class="duocard" id="lock">
+   <span class="eyebrow">ערכת המחנך</span>
+   <h3>כל הכלים, הנהלים וההודעות המוכנות</h3>
+   <p>תהליכי עבודה, תבניות ומענים חינוכיים לפי שלושת השלבים: איתור, התערבות ומעקב. פתוח לכולם, בלי הרשמה.</p>
+   <button class="btn gold" type="button" id="kitopen" aria-expanded="false" aria-controls="kitbody">למעבר לערכה בחינם</button>
+   <p id="lockerr" role="alert"></p>
+  </div>
+  <div class="duocard" id="tool" hidden>
+   <span class="eyebrow">המחולל</span>
+   <h3>כוננות עם שחר: מחולל שקופיות לישיבות פדגוגיות</h3>
+   <p>מעלים את קובץ האקסל שהמורים מילאו, ומקבלים מצגת מוכנה לישיבה: סקירה כיתתית ושקופית לכל תלמיד. אחרי הישיבה מקבלים דף מסכם ושקופית התקדמות לבגרות.</p>
+   <a class="btn gold" id="toollink" href="#" target="_blank" rel="noopener">למעבר למחולל</a>
+   <p class="note" style="margin:10px 0 0">הקבצים נקראים בדפדפן בלבד ולא נשמרים בשום מקום.</p>
+  </div>
+ </div>
+ <div id="kitbody">
+  <div style="display:flex;justify-content:flex-end;margin:22px 0 0"><button class="btn ghost" type="button" id="kitclose">סגירת הערכה ✕</button></div>
+  <div class="kitintro"><p style="font:600 21px Assistant,sans-serif;color:var(--blue)">ידע מקצועי, ניסיון מהשטח וכלים יישומיים לעבודה חינוכית עם בני נוער בסיכון.</p>
  <p>הערכה מבוססת על עשור של ניסיון בהוראה, בחינוך ובליווי תלמידים במסגרות לנוער בסיכון, ומשלבת ידע מקצועי שנצבר לאורך השנים עם התנסות יומיומית בשטח.</p>
  <p>הערכה כוללת כלים מעשיים, נהלים, תהליכי עבודה, הודעות מוכנות לשימוש, תבניות ומענים חינוכיים, שנועדו לסייע למחנכים בהתמודדות עם אתגרי התפקיד ובקידום התלמידים.</p>
  <p>מטרת הערכה היא להנגיש ידע וניסיון מקצועי, ליצור שפה חינוכית משותפת ולספק כלים סדורים לזיהוי מוקדם של מצבי סיכון, להתערבות מותאמת ולמעקב אחר התקדמות התלמידים.</p>
@@ -433,24 +451,7 @@ footer p{margin:12px auto 0}
    <li><b>3</b><div><h4>מעקב והערכה</h4><p>תיעוד התהליכים, בחינת אפקטיביות המענים ומעקב שוטף אחר התקדמות התלמיד, וחזרה לאיתור.</p></div></li>
   </ol>
  </div>
- <div class="duo">
-  <div class="duocard" id="lock">
-   <span class="eyebrow">ערכת המחנך</span>
-   <h3>כל הכלים, הנהלים וההודעות המוכנות</h3>
-   <p>תהליכי עבודה, תבניות ומענים חינוכיים לפי שלושת השלבים: איתור, התערבות ומעקב. פתוח לכולם, בלי הרשמה.</p>
-   <button class="btn gold" type="button" id="kitopen" aria-expanded="false" aria-controls="kitbody">למעבר לערכה בחינם</button>
-   <p id="lockerr" role="alert"></p>
-  </div>
-  <div class="duocard" id="tool" hidden>
-   <span class="eyebrow">המחולל</span>
-   <h3>כוננות עם שחר: מחולל שקופיות לישיבות פדגוגיות</h3>
-   <p>מעלים את קובץ האקסל שהמורים מילאו, ומקבלים מצגת מוכנה לישיבה: סקירה כיתתית ושקופית לכל תלמיד. אחרי הישיבה מקבלים דף מסכם ושקופית התקדמות לבגרות.</p>
-   <a class="btn gold" id="toollink" href="#" target="_blank" rel="noopener">למעבר למחולל</a>
-   <p class="note" style="margin:10px 0 0">הקבצים נקראים בדפדפן בלבד ולא נשמרים בשום מקום.</p>
-  </div>
- </div>
- <div id="kitbody">
-  <div style="display:flex;justify-content:flex-end;margin:22px 0 0"><button class="btn ghost" type="button" id="kitclose">סגירת הערכה ✕</button></div>
+</div>
   <div class="kbar"><div class="tabs" id="ktabs" role="tablist" aria-label="פרקי הערכה"></div>
   <label class="ksearch"><span class="sr">חיפוש בערכה</span><input id="kq" type="search" placeholder="חיפוש בערכה, למשל: טיול"></label></div>
   <div id="kpanel" role="tabpanel" tabindex="0"></div>
