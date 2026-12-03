@@ -115,7 +115,7 @@ nav .give:hover{background:#f0b947}
 #bankbox dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 12px;margin:0 0 12px}
 #bankbox dt{color:var(--mute)}#bankbox dd{margin:0;font-weight:700}
 .buys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:34px 0 10px}
-.buys div{text-align:center;font-weight:600;font-size:15px}
+.fside .buyshd{font-size:19px;margin:22px 0 0}.fside .buys{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px;margin:12px 0 0}.buys div{text-align:center;font-weight:600;font-size:15px}
 .buys svg{display:block;width:54px;height:54px;margin:0 auto 6px;padding:10px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--blue)}
 .gal{margin-top:34px}
 .galhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -334,15 +334,6 @@ footer p{margin:12px auto 0}
  <p id="paymsg" aria-live="polite"></p>
  <div id="bankbox"><dl id="bankdl"></dl><button class="btn ghost" type="button" id="bankcopy">העתקת פרטי החשבון</button></div>
 
- <div class="buys" aria-label="מה התרומה קונה">
-  <div><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="7" y="3" width="20" height="28" rx="3"/><path d="M11 8h12v6H11zM11 19h2M16 19h2M21 19h2M11 24h2M16 24h2M21 24h2"/></svg>מחשבון</div>
-  <div><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 7c4-2 8-2 12 1 4-3 8-3 12-1v20c-4-2-8-2-12 1-4-3-8-3-12-1z"/><path d="M17 8v20"/></svg>ספרים</div>
-  <div><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M8 12h18v18H8z"/><path d="M12 12V8a5 5 0 0110 0v4M8 20h18"/></svg>תיק</div>
-  <div><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 5h18v24H7zM11 11h10M11 16h10M11 21h6"/></svg>מחברות</div>
-  <div><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M23 4l7 7-17 17H6v-7z"/><path d="M19 8l7 7"/></svg>כלי כתיבה</div>
-  <div><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 20c0-8 6-13 13-13s13 5 13 13z"/><path d="M2 24h30"/></svg>לטיול</div>
- </div>
-
  <div class="gal" id="gal">
   <div class="galhead"><h3>מהכיתות שלנו</h3><div class="galnav"><button type="button" id="gprev" aria-label="התמונה הקודמת">›</button><button type="button" id="gnext" aria-label="התמונה הבאה">‹</button></div></div>
   <div class="gtrack" id="gtrack" tabindex="0" aria-label="תמונות מהכיתות"></div>
@@ -361,6 +352,15 @@ footer p{margin:12px auto 0}
   <h2>בקשת ציוד לכיתה</h2>
   <p>בכיתות אגף שחר ונוער בסיכון: ספרו לנו מה התלמידים שלכם צריכים. אנחנו רוכשים, ממתגים ושולחים בדואר.</p>
   <p>בתמורה נבקש תמונה של התלמידים עם הציוד, עם טשטוש פנים.</p>
+  <h3 class="buyshd">מה אפשר לבקש?</h3>
+  <div class="buys" aria-label="מה אפשר לבקש">
+  <div><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="7" y="3" width="20" height="28" rx="3"/><path d="M11 8h12v6H11zM11 19h2M16 19h2M21 19h2M11 24h2M16 24h2M21 24h2"/></svg>מחשבון</div>
+  <div><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 7c4-2 8-2 12 1 4-3 8-3 12-1v20c-4-2-8-2-12 1-4-3-8-3-12-1z"/><path d="M17 8v20"/></svg>ספרים</div>
+  <div><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M8 12h18v18H8z"/><path d="M12 12V8a5 5 0 0110 0v4M8 20h18"/></svg>תיק</div>
+  <div><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 5h18v24H7zM11 11h10M11 16h10M11 21h6"/></svg>מחברות</div>
+  <div><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M23 4l7 7-17 17H6v-7z"/><path d="M19 8l7 7"/></svg>כלי כתיבה</div>
+  <div><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 20c0-8 6-13 13-13s13 5 13 13z"/><path d="M2 24h30"/></svg>לטיול</div>
+ </div>
  </div>
  <div>
  <form id="f" novalidate>
