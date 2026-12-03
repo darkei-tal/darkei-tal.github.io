@@ -247,7 +247,12 @@ dialog .x{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--fiel
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:10px}
 .duocard{display:flex;flex-direction:column;align-items:flex-start;background:var(--navy);color:#fff;border-radius:24px;padding:clamp(20px,3vw,30px);border-top:5px solid var(--gold)}
 .duocard h3{color:#fff;font-size:22px}.duocard p{color:#d6e2fb}.duocard .eyebrow{color:var(--gold)}.duocard .note{color:#c8d6f3}
-.duocard .btn{margin-top:auto}.toolbtns{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:auto}.toolbtns .btn{margin-top:0}.vidlink{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#fff;font-weight:700;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}.vidlink:hover{color:var(--gold)}
+.duocard .btn{margin-top:auto}.toolbtns{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:auto}.toolbtns .btn{margin-top:0}.vidlink{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#fff;font:700 17px Assistant,sans-serif;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+.vidmodal{position:fixed;inset:0;z-index:50;background:rgba(5,12,30,.85);display:grid;place-items:center;padding:16px}
+.vidmodal[hidden]{display:none!important}
+.vidbox{position:relative;width:min(1100px,100%);margin-top:52px}
+.vidbox iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#0a1838}
+.vidclose{position:absolute;top:-52px;left:0;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--gold);color:#1b1503;font:800 16px Assistant,sans-serif;cursor:pointer}.vidlink:hover{color:var(--gold)}
 .duocard #lockerr{color:#ffb4ab;margin:8px 0 0;min-height:0}
 .duocard :focus-visible{outline-color:var(--gold)}
 @media(max-width:760px){.cyclewrap,.duo{grid-template-columns:minmax(0,1fr)}}
@@ -450,7 +455,7 @@ footer p{margin:12px auto 0}
    <span class="eyebrow">המחולל</span>
    <h3>כוננות עם שחר: מחולל שקופיות לישיבות פדגוגיות</h3>
    <p>מעלים את קובץ האקסל שהמורים מילאו, ומקבלים מצגת מוכנה לישיבה: סקירה כיתתית ושקופית לכל תלמיד. אחרי הישיבה מקבלים דף מסכם ושקופית התקדמות לבגרות.</p>
-   <div class="toolbtns"><a class="btn gold" id="toollink" href="#" target="_blank" rel="noopener">למעבר למחולל</a><a class="vidlink" href="https://nirel888.github.io/kvunot/demo.html" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> סרטון הסבר (30 שניות)</a></div>
+   <div class="toolbtns"><a class="btn gold" id="toollink" href="#" target="_blank" rel="noopener">למעבר למחולל</a><button type="button" class="vidlink" id="vidopen"><span aria-hidden="true">▶</span> סרטון הסבר (30 שניות)</button></div>
    <p class="note" style="margin:10px 0 0">הקבצים נקראים בדפדפן בלבד ולא נשמרים בשום מקום.</p>
   </div>
  </div>
@@ -542,6 +547,8 @@ footer p{margin:12px auto 0}
   <p>נשמח לשמוע ולתקן. <span id="acontact">רכז/ת הנגישות:</span></p>
  </div>
 </dialog>
+<div class="vidmodal" id="vidmodal" hidden role="dialog" aria-modal="true" aria-label="סרטון הסבר על המחולל"><div class="vidbox"><button type="button" class="vidclose" id="vidclose" aria-label="סגירת הסרטון">✕ סגירה</button><iframe id="vidframe" title="סרטון הסבר: איך עובד המחולל" allow="autoplay"></iframe></div></div>
+<script>(()=>{const m=document.getElementById("vidmodal"),f=document.getElementById("vidframe"),o=document.getElementById("vidopen");if(!o)return;const close=()=>{m.hidden=true;f.removeAttribute("src");document.body.style.overflow="";o.focus()};o.addEventListener("click",()=>{f.src="https://nirel888.github.io/kvunot/demo.html";m.hidden=false;document.body.style.overflow="hidden";document.getElementById("vidclose").focus()});document.getElementById("vidclose").addEventListener("click",close);m.addEventListener("click",e=>{if(e.target===m)close()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!m.hidden)close()})})();</script>
 <div class="dock" id="dock"><a class="btn gold" href="#donate">תרמו לדרכי טל</a></div>
 
 <script>
