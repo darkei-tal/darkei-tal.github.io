@@ -332,7 +332,7 @@ footer p{margin:12px auto 0}
   <p>אנחנו בתהליך הסדרה כך שהתרומות יוכרו לצורכי מס לפי סעיף 46. ברגע שהתהליך יושלם, יופיעו כאן כל דרכי התרומה.</p>
  </div>
  <p id="paymsg" aria-live="polite"></p>
- <div id="bankbox"><dl id="bankdl"></dl><button class="btn ghost" type="button" id="bankcopy">העתקת פרטי החשבון</button></div>
+ <div id="bankbox"><dl id="bankdl"></dl><button class="btn ghost" type="button" id="bankcopy">העתקת פרטי החשבון</button> <button class="btn ghost" type="button" id="bankclose">סגירה ✕</button></div>
 
  <div class="gal" id="gal">
   <div class="galhead"><h3>מהכיתות שלנו</h3><div class="galnav"><button type="button" id="gprev" aria-label="התמונה הקודמת">›</button><button type="button" id="gnext" aria-label="התמונה הבאה">‹</button></div></div>
@@ -438,7 +438,7 @@ footer p{margin:12px auto 0}
    <span class="eyebrow">ערכת המחנך</span>
    <h3>כל הכלים, הנהלים וההודעות המוכנות</h3>
    <p>תהליכי עבודה, תבניות ומענים חינוכיים לפי שלושת השלבים: איתור, התערבות ומעקב. פתוח לכולם, בלי הרשמה.</p>
-   <button class="btn gold" type="button" id="kitopen">למעבר לערכה בחינם</button>
+   <button class="btn gold" type="button" id="kitopen" aria-expanded="false" aria-controls="kitbody">למעבר לערכה בחינם</button>
    <p id="lockerr" role="alert"></p>
   </div>
   <div class="duocard" id="tool" hidden>
@@ -450,6 +450,7 @@ footer p{margin:12px auto 0}
   </div>
  </div>
  <div id="kitbody">
+  <div style="display:flex;justify-content:flex-end;margin:22px 0 0"><button class="btn ghost" type="button" id="kitclose">סגירת הערכה ✕</button></div>
   <div class="kbar"><div class="tabs" id="ktabs" role="tablist" aria-label="פרקי הערכה"></div>
   <label class="ksearch"><span class="sr">חיפוש בערכה</span><input id="kq" type="search" placeholder="חיפוש בערכה, למשל: טיול"></label></div>
   <div id="kpanel" role="tabpanel" tabindex="0"></div>
@@ -555,6 +556,7 @@ $("pay").addEventListener("click", e => {
  if (PAY[p]) { const a = document.createElement("a"); a.href = PAY[p]; a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove(); }
  else $("paymsg").textContent = "קישור התרומה יתווסף כאן בקרוב. תודה שבחרתם לתרום!";
 });
+$("bankclose").addEventListener("click", () => { $("bankbox").style.display = "none"; });
 $("bankcopy").addEventListener("click", () => { const t = bankFields.map(([l,k]) => `${l}: ${PAY.bank[k]}`).join("\n"); copyText(t, () => $("bankcopy").textContent = "הפרטים הועתקו ✓", () => $("bankcopy").textContent = "סמנו והעתיקו ידנית"); });
 
 {
@@ -693,9 +695,11 @@ const krender = () => {
 const openKit = async () => {
  try { KIT = await decryptKit("darkei-tal-shachar"); } catch(e) { $("lockerr").textContent = "לא הצלחנו לפתוח את הערכה. נסו לרענן את הדף."; return; }
  try { localStorage.removeItem("dt-kit2"); } catch(e){}
- kcur = KIT[0].id; $("kitbody").style.display = "block"; $("kitopen").textContent = "הערכה פתוחה למטה ↓"; krender();
+ kcur = KIT[0].id; setKit(true); krender();
 };
-$("kitopen").addEventListener("click", async () => { $("lockerr").textContent = ""; if (!KIT) await openKit(); if (KIT) $("kitbody").scrollIntoView({behavior:"smooth", block:"start"}); });
+function setKit(open){ $("kitbody").style.display = open ? "block" : "none"; $("kitopen").textContent = open ? "סגירת הערכה ✕" : "למעבר לערכה בחינם"; $("kitopen").setAttribute("aria-expanded", open ? "true" : "false"); }
+$("kitopen").addEventListener("click", async () => { $("lockerr").textContent = ""; if ($("kitbody").style.display === "block") { setKit(false); return; } if (!KIT) await openKit(); else setKit(true); if (KIT) $("kitbody").scrollIntoView({behavior:"smooth", block:"start"}); });
+$("kitclose").addEventListener("click", () => { setKit(false); $("kit").scrollIntoView({behavior:"smooth", block:"start"}); $("kitopen").focus({preventScroll:true}); });
 $("ktabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; kcur = b.dataset.c; $("kq").value = ""; krender(); });
 $("ktabs").addEventListener("keydown", e => { if (!["ArrowLeft","ArrowRight"].includes(e.key)) return; const i = KIT.findIndex(c => c.id === kcur); kcur = KIT[(i + (e.key==="ArrowLeft"?1:-1) + KIT.length) % KIT.length].id; krender(); $("ktabs").querySelector(`[data-c=${kcur}]`).focus(); });
 $("kq").addEventListener("input", () => KIT && krender());
