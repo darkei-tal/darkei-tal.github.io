@@ -214,6 +214,31 @@ dialog .x{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--fiel
 .lock .check input{margin:2px 0 0}
 #lockerr{min-height:1.5em;color:var(--bad);font-weight:700;margin:8px 0 0}
 #kitbody{display:none;scroll-margin-top:80px}
+#ktabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;flex:1 1 100%;overflow:visible;padding:0}
+#ktabs button{display:flex;align-items:center;gap:14px;min-height:0;height:auto;padding:16px 18px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-align:start;font:inherit;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s}
+#ktabs button:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 14px 26px -18px rgba(15,35,80,.5)}
+#ktabs button[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+#ktabs .kti{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--soft);color:var(--blue)}
+#ktabs .kti svg{width:32px;height:32px}
+#ktabs button[aria-selected=true] .kti{background:rgba(255,255,255,.12);color:var(--gold)}
+#ktabs .ktt{flex:1;min-width:0;display:grid;gap:3px}
+#ktabs .ktt b{font:800 18px Rubik,Assistant,sans-serif}
+#ktabs .ktt small{font-size:14px;color:var(--mute)}
+#ktabs button[aria-selected=true] .ktt small{color:#c8d6f3}
+#ktabs .kpb{display:block;height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:4px}
+#ktabs .kpb i{display:block;height:100%;background:var(--gold);border-radius:9px;transition:width .4s}
+#ktabs button[aria-selected=true] .kpb{background:rgba(255,255,255,.2)}
+.kchead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0 4px}
+.kchead .kintro{margin:0;flex:1 1 360px}
+.kprint{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 14px Assistant,sans-serif;cursor:pointer}
+.kprint:hover{border-color:var(--gold)}
+.ktools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:4px 0 12px;padding:10px 12px;background:var(--soft);border-radius:12px}
+.kdone{display:inline-flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;min-height:40px}
+.kdone input{width:22px;height:22px;min-height:0;margin:0;accent-color:var(--ok, #067647)}
+.kdonebadge{display:none;margin-inline-start:auto;flex:none;font:700 13px Assistant,sans-serif;color:#067647;background:#e8f7ef;border:1px solid #bfe5d1;border-radius:999px;padding:3px 10px}
+#kitbody details.ksec.isdone{border-color:#bfe5d1;background:color-mix(in srgb,#e8f7ef 45%,var(--card))}
+#kitbody details.ksec.isdone>summary .kdonebadge{display:inline-block}
+@media(max-width:760px){#ktabs{grid-template-columns:minmax(0,1fr)}}
 .contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .contact .lead2{font:700 21px Rubik,Assistant,sans-serif;color:var(--blue)}
 .ctypes{list-style:none;margin:0;padding:0;display:grid;gap:12px}
@@ -773,25 +798,56 @@ const decryptKit = async code => {
 };
 let KIT = null, kcur = "", kmsgs = [];
 const card = ([h,li,ol], o) => `<details class="kcard"${o?" open":""}><summary><h4>${h}</h4></summary><${ol?"ol":"ul"}>${li.map(x=>`<li>${x}</li>`).join("")}</${ol?"ol":"ul"}></details>`;
-const secHTML = (sec, q, ch) => {
+const KICON = {
+ open: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="10" width="34" height="31" rx="5"/><path d="M7 19h34M16 6v8M32 6v8"/><path d="M17 29l5 5 9-10"/></svg>',
+ way: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><path d="M30.5 17.5l-4 9-9 4 4-9z"/><circle cx="24" cy="24" r="1.5" fill="currentColor"/></svg>',
+ track: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="21" cy="21" r="13"/><path d="M31 31l10 10"/><path d="M15 22h3l2-5 3 9 2-4h3"/></svg>'
+};
+let KDONE = {}; try { KDONE = JSON.parse(localStorage.getItem("dt-kit-done") || "{}") || {}; } catch(e) {}
+const kdoneSave = () => { try { localStorage.setItem("dt-kit-done", JSON.stringify(KDONE)); } catch(e) {} };
+const chStats = c => { const n = c.s.length, d = c.s.filter((x,i) => KDONE[c.id+":"+i]).length; return {n, d, pct: n ? Math.round(d/n*100) : 0}; };
+const ktabsRender = q => {
+ $("ktabs").innerHTML = KIT.map((c,i) => { const sel = !q && c.id===kcur, st = chStats(c); return `<button type="button" role="tab" id="tab-${c.id}" data-c="${c.id}" aria-controls="kpanel" aria-selected="${sel}" tabindex="${sel || (q && i===0) ? 0 : -1}"><span class="kti" aria-hidden="true">${KICON[c.id]||""}</span><span class="ktt"><b>${c.t}</b><small>${st.n} נושאים · ${st.d ? st.d + " הושלמו" : "עוד לא התחלתם"}</small><i class="kpb" aria-hidden="true"><i style="width:${st.pct}%"></i></i></span></button>`; }).join("");
+};
+const secPlain = sec => `<h2>${sec.h}</h2>${sec.p?`<p>${sec.p}</p>`:""}`
+ + (sec.g||[]).map(([h,li,ol]) => `<h3>${h}</h3><${ol?"ol":"ul"}>${li.map(x=>`<li>${x}</li>`).join("")}</${ol?"ol":"ul"}>`).join("")
+ + (sec.pairs ? `<h3>במקום… נגיד…</h3><table><tr><th>${sec.pairs.a}…</th><th>${sec.pairs.b}…</th></tr>${sec.pairs.r.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table>` : "")
+ + ((sec.m||[]).length ? `<h3>הודעות מוכנות לשליחה</h3>${sec.m.map(x=>`<div class="msg"><b>${x[0]}</b><p>${x[1]}</p></div>`).join("")}` : "");
+const kprint = (title, sub, html) => {
+ const w = window.open("", "_blank"); if (!w) { alert("הדפדפן חסם את חלון ההדפסה. אפשרו חלונות קופצים ונסו שוב."); return; }
+ const logo = (document.querySelector(".logo img") || {}).src || "";
+ w.document.write(`<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>${title} – דרכי טל</title><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@700;800&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet"><style>
+ @page{size:A4;margin:16mm}*{box-sizing:border-box}body{font:15px/1.6 Assistant,Arial,sans-serif;color:#11204a;margin:0}
+ header{display:flex;align-items:center;gap:14px;border-bottom:3px solid #e6a92e;padding-bottom:10px;margin-bottom:16px}header img{width:54px;height:54px;border-radius:50%;object-fit:contain;border:2px solid #e6a92e}
+ header small{display:block;color:#8a5f00;font-weight:700}header b{font:800 22px Rubik,Arial,sans-serif;color:#0f2350}
+ h2{font:800 20px Rubik,Arial,sans-serif;color:#0f2350;margin:22px 0 6px;page-break-after:avoid}h3{font:700 16px Rubik,Arial,sans-serif;color:#2a5ca8;margin:14px 0 4px;page-break-after:avoid}
+ ul,ol{margin:0 0 8px;padding-inline-start:22px}li{margin-bottom:3px}table{border-collapse:collapse;width:100%;margin:6px 0}th,td{border:1px solid #dce3ee;padding:6px 10px;text-align:right}th{background:#f3f6fb}td:first-child{color:#53607c;text-decoration:line-through}
+ .msg{border:1px solid #e6a92e;background:#fff6e0;border-radius:8px;padding:8px 12px;margin:8px 0;page-break-inside:avoid}.msg p{margin:4px 0 0}
+ footer{margin-top:24px;border-top:1px solid #dce3ee;padding-top:8px;font-size:12px;color:#53607c}
+ .hint{background:#f3f6fb;border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:14px}@media print{.hint{display:none}}
+ </style></head><body><p class="hint">כדי לשמור כ-PDF: בחלון ההדפסה בחרו ״שמירה כ-PDF״ (Save as PDF).</p><header>${logo?`<img src="${logo}" alt="">`:""}<div><small>כוננות עם שחר – למחנכים · ${sub}</small><b>${title}</b></div></header>${html}<footer>מתוך ערכת המחנך של מיזם דרכי טל · darkei-tal.github.io</footer><script>window.onload=()=>setTimeout(()=>window.print(),400)<\/script></body></html>`);
+ w.document.close();
+};
+const secHTML = (sec, q, ch, key) => {
  const hit = x => !q || x.toLowerCase().includes(q);
  const g = (sec.g||[]).filter(c => hit(c[0]+" "+c[1].join(" ")) || hit(sec.h));
  const m = (sec.m||[]).filter(x => hit(x.join(" ")) || hit(sec.h));
  const pr = sec.pairs && (hit(sec.h) || sec.pairs.r.some(r => hit(r.join(" ")))) ? sec.pairs : null;
  if (!g.length && !m.length && !pr) return "";
  const o = q ? " open" : "";
- return `<details class="ksec"${o}><summary><h3>${sec.h}${ch?` <small style="font:400 15px Assistant;color:var(--mute)">· ${ch}</small>`:""}</h3></summary><div class="kbody">${sec.p?`<p>${sec.p}</p>`:""}`
+ const dn = !!KDONE[key];
+ return `<details class="ksec${dn?" isdone":""}"${o} data-key="${key}"><summary><h3>${sec.h}${ch?` <small style="font:400 15px Assistant;color:var(--mute)">· ${ch}</small>`:""}</h3><span class="kdonebadge" aria-hidden="true">✓ הושלם</span></summary><div class="kbody"><div class="ktools"><label class="kdone"><input type="checkbox" data-done="${key}"${dn?" checked":""}> סיימתי עם הנושא</label><button type="button" class="kprint" data-print="${key}">🖨 הדפסה / שמירה כ-PDF</button></div>${sec.p?`<p>${sec.p}</p>`:""}`
   + (g.length ? `<div class="kit">${g.map(c => card(c, !!q)).join("")}</div>` : "")
   + (pr ? `<details class="kgrp"${o}><summary><h4>במקום… נגיד… (${pr.r.length})</h4></summary><table class="pairs"><thead><tr><th>${pr.a}…</th><th>${pr.b}…</th></tr></thead><tbody>${pr.r.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</tbody></table></details>` : "")
   + (m.length ? `<details class="kgrp"${o}><summary><h4>הודעות מוכנות לשליחה (${m.length})</h4></summary><div class="msgs">${m.map(x => { kmsgs.push(x[1]); return `<details class="msg"${o}><summary><b>${x[0]}</b></summary><p>${x[1]}</p><button type="button" data-m="${kmsgs.length-1}">העתקה</button></details>`; }).join("")}</div></details>` : "") + `</div></details>`;
 };
 const krender = () => {
  const q = $("kq").value.trim().toLowerCase(); kmsgs = [];
- $("ktabs").innerHTML = KIT.map((c,i) => { const sel = !q && c.id===kcur; return `<button type="button" role="tab" id="tab-${c.id}" data-c="${c.id}" aria-controls="kpanel" aria-selected="${sel}" tabindex="${sel || (q && i===0) ? 0 : -1}">${c.t}</button>`; }).join("");
+ ktabsRender(q);
  if (q) $("kpanel").removeAttribute("aria-labelledby"); else $("kpanel").setAttribute("aria-labelledby", "tab-" + kcur);
  let h;
- if (q) { h = KIT.map(c => c.s.map(sec => secHTML(sec,q,c.t)).join("")).join("") || `<p class="note" style="margin-top:20px">לא נמצא בערכה. נסו מילה אחרת.</p>`; }
- else { const c = KIT.find(c => c.id === kcur); h = `<p class="kintro">${c.d}</p>` + c.s.map(sec => secHTML(sec,"")).join(""); }
+ if (q) { h = KIT.map(c => c.s.map((sec,i) => secHTML(sec,q,c.t,c.id+":"+i)).join("")).join("") || `<p class="note" style="margin-top:20px">לא נמצא בערכה. נסו מילה אחרת.</p>`; }
+ else { const c = KIT.find(c => c.id === kcur); h = `<div class="kchead"><p class="kintro">${c.d}</p><button type="button" class="kprint" data-printch="${c.id}">🖨 הדפסת כל הפרק</button></div>` + c.s.map((sec,i) => secHTML(sec,"",null,c.id+":"+i)).join(""); }
  $("kpanel").innerHTML = h;
  $("kall").textContent = q ? "סגירת הכול" : "פתיחת הכול";
 };
@@ -807,6 +863,11 @@ $("kitclose").addEventListener("click", () => { setKit(false); $("kit").scrollIn
 $("ktabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; kcur = b.dataset.c; $("kq").value = ""; krender(); });
 $("ktabs").addEventListener("keydown", e => { if (!["ArrowLeft","ArrowRight"].includes(e.key)) return; const i = KIT.findIndex(c => c.id === kcur); kcur = KIT[(i + (e.key==="ArrowLeft"?1:-1) + KIT.length) % KIT.length].id; krender(); $("ktabs").querySelector(`[data-c=${kcur}]`).focus(); });
 $("kq").addEventListener("input", () => KIT && krender());
+$("kpanel").addEventListener("change", e => { const cb = e.target.closest("input[data-done]"); if (!cb) return; const k = cb.dataset.done; if (cb.checked) KDONE[k] = 1; else delete KDONE[k]; kdoneSave(); const d = cb.closest("details.ksec"); if (d) d.classList.toggle("isdone", cb.checked); ktabsRender($("kq").value.trim().toLowerCase()); });
+$("kpanel").addEventListener("click", e => {
+ const p = e.target.closest("button[data-print]"); if (p) { const [cid, i] = p.dataset.print.split(":"); const c = KIT.find(x => x.id === cid); kprint(c.s[+i].h, c.t, secPlain(c.s[+i]).replace(/^<h2>[\s\S]*?<\/h2>/, "")); return; }
+ const pc = e.target.closest("button[data-printch]"); if (pc) { const c = KIT.find(x => x.id === pc.dataset.printch); kprint(c.t, c.d, c.s.map(secPlain).join("")); return; }
+});
 $("kpanel").addEventListener("click", e => { const b = e.target.closest("button[data-m]"); if (!b) return; copyText(kmsgs[+b.dataset.m], () => b.textContent = "הועתק ✓", () => b.textContent = "סמנו והעתיקו ידנית"); setTimeout(() => b.textContent = "העתקה", 2000); });
 }
 </script>
