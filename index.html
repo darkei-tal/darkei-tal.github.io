@@ -344,6 +344,7 @@ nav .navsep{width:1px;align-self:stretch;margin:8px 6px;background:var(--line)}
 .help .ic{font-size:30px;line-height:1}.help b{font:700 19px Rubik,Assistant,sans-serif}.help p{margin:0;color:var(--mute)}.help a{margin-top:auto;padding-top:6px;font-weight:700;color:var(--blue);min-height:44px;display:inline-flex;align-items:center}
 @media(max-width:760px){.educards{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){nav .navsep,nav a[href="#mission"],nav a[href="#request"],nav a[href="#generator"],nav a[href="#contact"]{display:none}}
+.mpbtns{display:grid;gap:10px;margin:14px 0 6px}.mpbtns .btn{justify-content:center;text-align:center}.mpprev{margin-top:10px}.mpprev summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}.mpprev pre{white-space:pre-wrap;background:var(--soft);border-radius:12px;padding:12px 14px;font:15px/1.6 Assistant,sans-serif;margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -671,6 +672,30 @@ nav .navsep{width:1px;align-self:stretch;margin:8px 6px;background:var(--line)}
   <p>נשמח לשמוע ולתקן. <span id="acontact">רכז/ת הנגישות:</span></p>
  </div>
 </dialog>
+<dialog id="mailpick" aria-labelledby="mailpick-h">
+ <div class="dh"><h2 id="mailpick-h">איך לשלוח את המייל?</h2><button type="button" class="x" data-close aria-label="סגירה">×</button></div>
+ <div class="db">
+  <p id="mp-lead">ההודעה כבר מנוסחת. בחרו איפה לפתוח אותה, השלימו את הפרטים ושלחו.</p>
+  <div class="mpbtns">
+   <a class="btn main" id="mp-gmail" href="#" target="_blank" rel="noopener">פתיחה ב-Gmail</a>
+   <a class="btn ghost" id="mp-outlook" href="#" target="_blank" rel="noopener">פתיחה ב-Outlook</a>
+   <a class="btn ghost" id="mp-app" href="#">אפליקציית המייל במכשיר</a>
+   <button type="button" class="btn ghost" id="mp-copy">העתקת ההודעה</button>
+  </div>
+  <p class="note" id="mp-msg" aria-live="polite"></p>
+  <details class="mpprev"><summary>מה יופיע בהודעה</summary><pre id="mp-pre"></pre></details>
+ </div>
+</dialog>
+<script>(()=>{const d=document.getElementById("mailpick");if(!d)return;const g=i=>document.getElementById(i);let txt="";
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="mailto:"]');if(!a||a.id==="mp-app"||e.defaultPrevented&&!a)return;e.preventDefault();
+ let to="darkei.tal@gmail.com",su="",bo="";try{const u=new URL(a.href);to=decodeURIComponent(u.pathname)||to;su=u.searchParams.get("subject")||"";bo=u.searchParams.get("body")||""}catch(x){}
+ const q=encodeURIComponent;g("mp-gmail").href="https://mail.google.com/mail/?view=cm&fs=1&to="+q(to)+"&su="+q(su)+"&body="+q(bo);
+ g("mp-outlook").href="https://outlook.live.com/mail/0/deeplink/compose?to="+q(to)+"&subject="+q(su)+"&body="+q(bo);g("mp-app").href=a.href;
+ txt="אל: "+to+(su?"\nנושא: "+su:"")+(bo?"\n\n"+bo:"");g("mp-pre").textContent=txt;g("mp-msg").textContent="";
+ if(d.showModal)d.showModal();else d.setAttribute("open","")},true);
+g("mp-copy").addEventListener("click",()=>{const ok=()=>{g("mp-msg").textContent="ההודעה הועתקה ✓ הדביקו אותה במייל חדש אל darkei.tal@gmail.com"};if(navigator.clipboard)navigator.clipboard.writeText(txt).then(ok,()=>{g("mp-msg").textContent="לא הצלחנו להעתיק. פתחו את ״מה יופיע בהודעה״ והעתיקו ידנית."});else g("mp-msg").textContent="פתחו את ״מה יופיע בהודעה״ והעתיקו ידנית."});
+["mp-gmail","mp-outlook","mp-app"].forEach(i=>g(i).addEventListener("click",()=>setTimeout(()=>d.close(),300)));})();</script>
+
 <script>(()=>{const r=document.querySelector(".road"),svg=r&&r.querySelector("svg"),p=svg&&svg.querySelector(".trail"),img=r&&r.querySelector(".roadlogo"),src=document.querySelector(".logo img");if(!p||!img||!src||!svg.getCurrentTime)return;img.src=src.src;img.hidden=false;const L=p.getTotalLength(),D=6.5,K=.77;const step=()=>{const t=svg.getCurrentTime()%D,f=Math.min(t/(D*K),1),pt=p.getPointAtLength(f*L),b=svg.getBoundingClientRect(),rb=r.getBoundingClientRect();if(b.width){img.style.left=(b.left-rb.left+pt.x/1000*b.width)+"px";img.style.top=(b.top-rb.top+pt.y/90*b.height)+"px"}requestAnimationFrame(step)};step()})();</script>
 <div class="vidmodal" id="vidmodal" hidden role="dialog" aria-modal="true" aria-label="סרטון הסבר על המחולל"><div class="vidbox"><button type="button" class="vidclose" id="vidclose" aria-label="סגירת הסרטון">✕ סגירה</button><iframe id="vidframe" title="סרטון הסבר: איך עובד המחולל" allow="autoplay"></iframe></div></div>
 <script>(()=>{const m=document.getElementById("vidmodal"),f=document.getElementById("vidframe"),o=document.getElementById("vidopen");if(!o)return;const close=()=>{m.hidden=true;f.removeAttribute("src");document.body.style.overflow="";o.focus()};o.addEventListener("click",()=>{f.src="https://darkei-tal.github.io/kvunot/demo.html";m.hidden=false;document.body.style.overflow="hidden";document.getElementById("vidclose").focus()});document.getElementById("vidclose").addEventListener("click",close);m.addEventListener("click",e=>{if(e.target===m)close()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!m.hidden)close()})})();</script>
