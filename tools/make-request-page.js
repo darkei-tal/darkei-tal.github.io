@@ -21,7 +21,7 @@ const nav = h.slice(navStart, navEnd).replace(/href="#/g, 'href="./#');
 h = h.slice(0, navStart) + nav + h.slice(navEnd);
 
 // Footer and in-page links to other sections also go back to the main page.
-for (const id of ['tal', 'mission', 'how', 'donate', 'help', 'educators', 'kit', 'generator', 'contact', 'top']) {
+for (const id of ['tal', 'mission', 'how', 'donate', 'help', 'educators', 'kit', 'generator', 'contact', 'faq', 'top']) {
   h = h.split(`href="#${id}"`).join(`href="./#${id}"`);
 }
 

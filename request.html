@@ -139,7 +139,7 @@ body:not(.reqpage) .reqform{display:none}body:not(.reqpage) #request .fwrap{grid
 .gtrack figure{flex:0 0 min(78%,340px);scroll-snap-align:start;margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .gtrack img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 .gtrack figcaption{padding:12px 14px;font-size:15px}.gtrack figcaption b{display:block;font-family:Rubik,sans-serif}
-.gempty{flex:1 1 100%;display:grid;place-items:center;text-align:center;min-height:200px;border:2px dashed var(--line);border-radius:18px;color:var(--mute);padding:20px}
+.gempty{flex:1 1 100%;display:grid;place-items:center;text-align:center;min-height:110px;border:2px dashed var(--line);border-radius:18px;color:var(--mute);padding:20px}
 .gempty b{display:block;font:700 19px Rubik,sans-serif;color:var(--ink);margin-bottom:4px}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 22px 16px}
@@ -352,7 +352,23 @@ nav .navsep{width:1px;align-self:stretch;margin:8px 6px;background:var(--line)}
 .ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px;scroll-margin-top:80px}
 .way{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:22px;padding:clamp(20px,2.4vw,28px);box-shadow:0 18px 36px -30px rgba(15,35,80,.55)}
 .way h3{font-size:24px;margin:2px 0 0}.way>p{margin:0;color:var(--mute)}.way ul{margin:4px 0 0;padding-inline-start:20px}.way li{margin:4px 0}
-.wic{font-size:34px;line-height:1}
+.wic{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:16px;background:var(--soft);color:var(--blue)}.wic svg{width:34px;height:34px}
+.jsteps{list-style:none;counter-reset:js;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0 0;padding:0}
+.jsteps li{counter-increment:js;position:relative;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:14px 14px 14px 14px;padding-inline-start:58px;font-size:15px;color:var(--mute);line-height:1.4}
+.jsteps li::before{content:counter(js);position:absolute;inset-inline-start:14px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 16px Rubik,sans-serif}
+.jsteps b{display:block;color:var(--ink);font-size:16px}
+@media(max-width:900px){.jsteps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.jsteps{grid-template-columns:minmax(0,1fr)}}
+.amts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;border:0}.amts legend{font-weight:700;margin-bottom:6px;padding:0}
+.amts button{min-height:44px;min-width:64px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 16px Rubik,sans-serif;cursor:pointer}
+.amts button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.way .pay button:disabled{min-height:0;flex-direction:row;gap:8px;padding:10px 8px;font-size:15px}.way .pay button:disabled svg{width:24px;height:24px}.way .pay button:disabled small{display:none}
+.amts button:disabled{opacity:.5;cursor:not-allowed;border-style:dashed}
+.memory{margin-top:22px;background:var(--soft);border:1px solid var(--line);border-inline-start:5px solid var(--gold);border-radius:18px;padding:18px 20px}
+.memory h3{margin:0 0 4px;font-size:20px}.memory p{margin:0 0 12px;color:var(--mute)}
+.faq{display:grid;gap:10px;max-width:860px}.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.faq summary{cursor:pointer;min-height:48px;padding:12px 16px;font:700 17px Rubik,Assistant,sans-serif;color:var(--ink);list-style:none;display:flex;align-items:center;gap:10px}
+.faq summary::-webkit-details-marker{display:none}.faq summary::before{content:"+";flex:none;width:26px;height:26px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:800}
+.faq details[open] summary::before{content:"−"}.faq details p{margin:0;padding:0 16px 14px;color:var(--mute)}
 .wbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:14px}.wbtns .btn{min-height:44px}
 .wsmall{font-size:15px;color:var(--mute);margin:12px 0 0!important;border-top:1px solid var(--line);padding-top:10px}
 .way .pay{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.way .pay button{min-height:96px;font-size:16px}
@@ -425,6 +441,7 @@ nav .navsep{width:1px;align-self:stretch;margin:8px 6px;background:var(--line)}
   <p style="font:700 19px Rubik,Assistant,sans-serif;color:var(--blue)">כי הדרך של טל ממשיכה דרך המעשים שלנו.</p>
   <!-- קישור לאתר יזכור: להדביק את הכתובת המדויקת בתוך href="..." בשורה הבאה -->
   <p><a href="https://www.izkor.gov.il/%D7%98%D7%9C%20%D7%9E%D7%95%D7%91%D7%A9%D7%95%D7%91%D7%99%D7%A5/en_a363c8437069cacf3dd20afb793c3650" target="_blank" rel="noopener" style="font-weight:700">להיכרות נוספת עם סיפור חייו של טל באתר יזכור ←</a></p>
+  <div class="memory"><h3>הכרתם את טל?</h3><p>נשמח לשמוע זיכרון, סיפור או תמונה שלכם מטל.</p><a href="./#contact" class="btn ghost helpgo" data-msg="נושא: זיכרון מטל&#10;&#10;היי, הכרתי את טל.&#10;&#10;איך הכרנו: ____&#10;הזיכרון או הסיפור שלי: ____&#10;&#10;(אם יש תמונה, צרפו אותה למייל)&#10;&#10;שם: ____&#10;האם מותר לשתף את הסיפור באתר: כן / לא / רק בלי שם">לשיתוף זיכרון מטל</a></div>
   </div>
  </div>
  <div class="mission" id="mission">
@@ -461,20 +478,27 @@ nav .navsep{width:1px;align-self:stretch;margin:8px 6px;background:var(--line)}
   <div><span class="eyebrow">כל תרומה הופכת לציוד שמגיע ישירות לתלמידים</span><h2>תרומות והתנדבות</h2>
   <p>אנחנו לא מעבירים כסף לתלמידים. אנחנו קונים בדיוק את מה שהמחנך ביקש, שולחים לכיתה, ומשתפים אתכם בתמונה מהתלמידים עם הציוד.</p></div>
  </div>
+ <ol class="jsteps" aria-label="איך מצטרפים">
+  <li><b>בוחרים איך לעזור</b>תרומה כספית, ציוד או התנדבות</li>
+  <li><b>לוחצים על הכפתור בכרטיס</b>ומקבלים נוסח הודעה מוכן</li>
+  <li><b>שולחים לנו במייל</b>ואנחנו חוזרים אליכם לתיאום</li>
+  <li><b>רואים את התוצאה</b>תמונה מהכיתה עם הציוד, בטשטוש פנים</li>
+ </ol>
  <div class="ways" id="help">
   <div class="way">
-   <span class="wic" aria-hidden="true">💳</span>
+   <span class="wic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 41S7 31 7 18a9 9 0 0117-4 9 9 0 0117 4c0 13-17 23-17 23z"/><path d="M24 20v10M19 25h10"/></svg></span>
    <h3>תרומה כספית</h3>
    <p>כל תרומה הופכת לציוד לימודי שנשלח ישירות לכיתה.</p>
+  <div class="soon" id="paysoon" hidden>
+   <h3>התרומות ייפתחו בקרוב</h3>
+   <p>אנחנו בתהליך הסדרה כך שהתרומות יוכרו לצורכי מס לפי סעיף 46. ברגע שהתהליך יושלם, יופיעו כאן כל דרכי התרומה.</p>
+  </div>
+  <fieldset class="amts" id="amts"><legend>בחרו סכום</legend><button type="button" data-a="50">50 ₪</button><button type="button" data-a="100">100 ₪</button><button type="button" data-a="180">180 ₪</button><button type="button" data-a="360">360 ₪</button><button type="button" data-a="0">סכום אחר</button></fieldset>
   <div class="pay" id="pay">
    <button type="button" class="top" data-p="card" hidden><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><rect x="5" y="11" width="38" height="26" rx="4"/><path d="M5 19h38M11 30h10"/></svg>כרטיס אשראי<small>דרך דף תרומה</small></button>
    <button type="button" data-p="bit" hidden><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><rect x="14" y="4" width="20" height="40" rx="4"/><path d="M21 38h6M19 18l5 5 5-5"/></svg>ביט<small>מהטלפון, בשנייה</small></button>
    <button type="button" data-p="paybox" hidden><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><path d="M8 18l16-9 16 9v20H8z"/><path d="M17 38V26h14v12"/></svg>פייבוקס<small>גם לקבוצות</small></button>
    <button type="button" data-p="bank" hidden><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 18L24 8l18 10M10 20v16M19 20v16M29 20v16M38 20v16M6 40h36"/></svg>העברה בנקאית<small>פרטי חשבון</small></button>
-  </div>
-  <div class="soon" id="paysoon" hidden>
-   <h3>התרומות ייפתחו בקרוב</h3>
-   <p>אנחנו בתהליך הסדרה כך שהתרומות יוכרו לצורכי מס לפי סעיף 46. ברגע שהתהליך יושלם, יופיעו כאן כל דרכי התרומה.</p>
   </div>
   <p id="paymsg" aria-live="polite"></p>
   <div id="bankbox"><dl id="bankdl"></dl><button class="btn ghost" type="button" id="bankcopy">העתקת פרטי החשבון</button> <button class="btn ghost" type="button" id="bankclose">סגירה ✕</button></div>
@@ -482,7 +506,7 @@ nav .navsep{width:1px;align-self:stretch;margin:8px 6px;background:var(--line)}
    <div class="wbtns"><a href="./#contact" class="btn ghost helpgo" data-msg="נושא: תרומה מחברה או מעסק&#10;&#10;היי, אנחנו חברה / עסק ונשמח לתרום למיזם דרכי טל.&#10;&#10;שם החברה: ____&#10;סוג התרומה (כסף, ציוד או אימוץ כיתה): ____&#10;האם חשובה לכם הכרה לצורכי מס לפי סעיף 46: ____&#10;&#10;שם איש/אשת קשר: ____&#10;טלפון: ____">פנייה של חברה או עסק</a></div>
   </div>
   <div class="way">
-   <span class="wic" aria-hidden="true">🎒</span>
+   <span class="wic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18a6 6 0 016-6h12a6 6 0 016 6v22H12z"/><path d="M19 12V8h10v4M12 26h24M21 26v5h6v-5"/></svg></span>
    <h3>תרומת ציוד</h3>
    <p>חדש, או יד שנייה במצב טוב:</p>
    <ul>
@@ -492,7 +516,7 @@ nav .navsep{width:1px;align-self:stretch;margin:8px 6px;background:var(--line)}
    <div class="wbtns"><a href="./#contact" class="btn gold helpgo" data-msg="נושא: תרומת מחשבים וציוד טכנולוגי&#10;&#10;היי, אשמח לתרום מחשבים / ציוד טכנולוגי.&#10;&#10;מה יש לתרום (סוג, כמות ומצב): ____&#10;איפה הציוד נמצא: ____&#10;שם החברה או התורם/ת: ____&#10;&#10;שם איש/אשת קשר: ____&#10;טלפון: ____">תרומת מחשבים</a><a href="./#contact" class="btn ghost helpgo" data-msg="נושא: תרומת ציוד לימודי&#10;&#10;היי, אשמח לתרום ציוד לימודי.&#10;&#10;מה אני רוצה לתרום (סוג וכמות): ____&#10;חדש או יד שנייה: ____&#10;איפה אפשר לאסוף: ____&#10;&#10;שם: ____&#10;טלפון: ____">תרומת ציוד לימודי</a></div>
   </div>
   <div class="way">
-   <span class="wic" aria-hidden="true">🤝</span>
+   <span class="wic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="16" width="26" height="16" rx="2"/><path d="M30 21h8l6 6v5H30"/><circle cx="13" cy="35" r="4"/><circle cx="36" cy="35" r="4"/></svg></span>
    <h3>התנדבות</h3>
    <p>הזמן שלכם שווה ציוד בכיתה:</p>
    <ul>
@@ -683,13 +707,27 @@ nav .navsep{width:1px;align-self:stretch;margin:8px 6px;background:var(--line)}
  </div>
  <p class="note gnote">הדוגמאות נוצרו במחולל מכיתה לדוגמה עם נתונים דמיוניים.</p>
 </div></section>
+<section class="band soft" id="faq"><div class="wrap">
+ <h2>שאלות נפוצות</h2>
+ <div class="faq">
+  <details><summary>מי יכול לבקש ציוד?</summary><p>מחנכים ומחנכות של כיתות אגף שחר בלבד, עבור התלמידים בכיתה שלהם.</p></details>
+  <details><summary>כמה זה עולה למחנך או לבית הספר?</summary><p>כלום. הציוד, ערכת המחנך ומחולל השקופיות ניתנים בחינם.</p></details>
+  <details><summary>מה קורה אחרי ששולחים בקשה, ומתי הציוד מגיע?</summary><p>הבקשה מגיעה אלינו למייל, אנחנו חוזרים אליכם לתיאום, והציוד נשלח בדואר בהקדם האפשרי.</p></details>
+  <details><summary>הכסף עובר לתלמידים?</summary><p>לא. אנחנו קונים בדיוק את מה שהמחנך ביקש ושולחים לכיתה.</p></details>
+  <details><summary>האם התרומה מוכרת לצורכי מס?</summary><p>אנחנו בתהליך הסדרה להכרה לפי סעיף 46. ההכרה תהיה בכפוף להשלמת ההסדרה ולאישור. בינתיים התרומות הכספיות עוד לא פתוחות, ואפשר לתרום ציוד או להתנדב.</p></details>
+  <details><summary>אפשר לתרום ציוד יד שנייה?</summary><p>כן, כל עוד הוא במצב טוב. גם מחשבים וציוד טכנולוגי מחברות שהתחדשו או כבר לא זקוקות להם. <a href="./#help">מה אנחנו מחפשים עכשיו</a></p></details>
+  <details><summary>למה מבקשים תמונה מהכיתה?</summary><p>כדי להראות לתורמים לאן הגיע הציוד. התמונה נשלחת רק אחרי אישור של ההורים או של בית הספר, עם טשטוש פנים ובלי פרטים מזהים. אפשר לבקש בכל עת להסיר תמונה.</p></details>
+  <details><summary>מה קורה עם המידע שאני ממלא בטופס?</summary><p>הוא משמש רק לטיפול בבקשה ולמשלוח הציוד. כל הפרטים ב<button type="button" class="linkbtn" data-open="privacy">מדיניות הפרטיות</button>.</p></details>
+ </div>
+</div></section>
+
 <section class="band" id="contact"><div class="wrap contact">
  <div>
   <h2>צרו קשר</h2>
   <p class="lead2">שאלה, הצעה או רצון לעזור? נשמח לשמוע מכם.</p>
   <ul class="ctypes">
    <li><b>חברות ועסקים</b>רוצים לתרום מחשבים, ציוד או כסף, או לאמץ כיתה? כתבו לנו ונחזור אליכם לתיאום.</li>
-   <li><b>מחנכים ומחנכות</b>שאלה על בקשת ציוד או על ערכת המחנך? אנחנו כאן.</li>
+   <li><b>מחנכים ומחנכות</b>שאלה על בקשת ציוד או על ערכת המחנך? אולי התשובה כבר ב<a href="./#faq">שאלות הנפוצות</a>. ואם לא, אנחנו כאן.</li>
    <li><b>מתנדבים ותורמים</b>שינוע, ציוד, עזרה לוגיסטית ועוד: <a href="./#help">ראו מה אנחנו מחפשים עכשיו</a>.</li>
   </ul>
  </div>
@@ -821,6 +859,10 @@ $("bankcopy").addEventListener("click", () => { const t = bankFields.map(([l,k])
  btns.forEach(b => { const on = has(b.dataset.p); b.hidden = false; b.disabled = !on; b.setAttribute("aria-disabled", on ? "false" : "true"); if (!on) b.title = "בקרוב"; });
  const any = btns.some(b => !b.disabled);
  $("pay").hidden = false; $("paysoon").hidden = any;
+ /* סכומים מוכנים: פעילים רק כשיש לפחות דרך תשלום פעילה */
+ const ab = [...document.querySelectorAll("#amts button")];
+ ab.forEach(b => { b.disabled = !any; b.setAttribute("aria-disabled", any ? "false" : "true"); b.setAttribute("aria-pressed", "false"); });
+ $("amts").addEventListener("click", e => { const b = e.target.closest("button"); if (!b || b.disabled) return; ab.forEach(x => x.setAttribute("aria-pressed", String(x === b))); $("paymsg").textContent = +b.dataset.a ? `בחרתם ${b.dataset.a} ₪. עכשיו בחרו דרך תשלום, והזינו את הסכום בדף התשלום.` : "בחרו דרך תשלום והזינו בה את הסכום שתרצו."; });
 }
 /* gallery */
 {
