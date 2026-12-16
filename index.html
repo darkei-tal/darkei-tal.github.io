@@ -394,6 +394,7 @@ nav .navsep{width:1px;align-self:stretch;margin:8px 6px;background:var(--line)}
 .igroup .ign{font:400 14px Assistant,sans-serif;color:var(--mute)}
 .igroup .igc{margin-inline-start:auto;font:700 14px Assistant,sans-serif;color:var(--ink);background:color-mix(in srgb,var(--gold) 30%,var(--card));border-radius:999px;padding:2px 10px}.igroup .igc:empty{display:none}
 .igroup>.items{padding:0 12px 12px}
+.reqnote{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--gold) 14%,var(--card));border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));color:var(--ink);font-size:15px}
 .selsum{margin:4px 0 12px;padding:10px 14px;border-radius:12px;background:var(--soft);color:var(--mute);font-weight:600}.selsum.on{color:var(--ink);background:color-mix(in srgb,var(--blue) 10%,var(--card))}
 .kfacts{display:flex;flex-wrap:wrap;gap:8px 10px;margin:22px 0 0}.kfacts span{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600}.kfacts b{font-family:Rubik,sans-serif;color:var(--blue)}
 .kfacts .kfree{background:#e8f7ef;border-color:#bfe5d1;color:#067647;font-weight:700}
@@ -542,7 +543,7 @@ nav .navsep{width:1px;align-self:stretch;margin:8px 6px;background:var(--line)}
  <h2>למחנכים</h2>
  <p class="lead2">שלושה שירותים למחנכים ולמחנכות בכיתות לנוער בסיכון. כולם בחינם.</p>
  <div class="educards">
-  <a class="educard" href="#request" aria-controls="request" aria-expanded="false"><span class="freetag">בחינם</span><b>בקשת ציוד לכיתה</b><span>למחנכי כיתות אגף שחר: מחשבון, ספר לימוד, תיק ועוד ציוד לימודי, שנשלח בדואר ישירות לכיתה.</span><em>לבקשת ציוד ←</em></a>
+  <a class="educard" href="#request" aria-controls="request" aria-expanded="false"><span class="freetag">בחינם</span><b>בקשת ציוד לכיתה</b><span>למחנכי כיתות אגף שחר: מחשבון, ספר לימוד, תיק ועוד ציוד לימודי, שנשלח בדואר ישירות לכיתה בהתאם להיקף התרומות.</span><em>לבקשת ציוד ←</em></a>
   <a class="educard" href="#kit" aria-controls="kit" aria-expanded="false"><span class="freetag">בחינם</span><b>ערכת המחנך</b><span>כלים, נהלים והודעות מוכנות לעבודה עם נוער בסיכון: איתור, התערבות ומעקב.</span><em>למעבר לערכה ←</em></a>
   <a class="educard" href="https://darkei-tal.github.io/kvunot/" target="_blank" rel="noopener"><span class="freetag">בחינם</span><b>מחולל השקופיות</b><span>מצגת לישיבה פדגוגית ודף אישי לכל תלמיד, ישירות מקובץ האקסל.</span><em>למעבר למחולל <span class="sr">(נפתח בלשונית חדשה)</span>←</em></a>
  </div>
@@ -564,9 +565,10 @@ nav .navsep{width:1px;align-self:stretch;margin:8px 6px;background:var(--line)}
     <ol>
      <li>מקבלים מספר בקשה מיד במסך.</li>
      <li>הבקשה מגיעה אלינו למייל, ואנחנו חוזרים אליכם בטלפון או במייל לתיאום.</li>
-     <li>אחרי אישור הבקשה אנחנו רוכשים את הציוד ושולחים אותו בדואר לכתובת שמסרתם, בהקדם האפשרי.</li>
+     <li>אחרי אישור הבקשה, ובהתאם לתרומות שיש לנו, אנחנו רוכשים את הציוד ושולחים אותו בדואר לכתובת שמסרתם, בהקדם האפשרי.</li>
      <li>כשהציוד מגיע, שולחים לנו תמונה עם טשטוש פנים.</li>
-    </ol></div>
+    </ol>
+    <p class="reqnote"><b>חשוב לדעת:</b> אספקת הציוד תלויה בהיקף התרומות, ולכן איננו יכולים להתחייב לספק כל בקשה. אנחנו מתעדפים את הבקשות לפי מידת החשיבות שלהן.</p></div>
   </div>
   <a class="btn gold reqbtn" href="request.html">למילוי טופס בקשת הציוד ←</a>
   <a class="reqback" href="./">→ חזרה לעמוד הראשי</a>
@@ -606,6 +608,7 @@ nav .navsep{width:1px;align-self:stretch;margin:8px 6px;background:var(--line)}
   <fieldset><label class="check"><input type="checkbox" id="photo" aria-describedby="e-photo"><span><b>אני מתחייב/ת לשלוח תמונה</b> של התלמידים עם הציוד שהתקבל, עם טשטוש פנים ובלי פרטים מזהים (שמות, שלטים, סמל בית הספר). <b>התמונה תישלח רק אחרי שהתקבל אישור של ההורים או של בית הספר</b> לפרסום שלה באתר דרכי טל.</span></label><span class="ferr" id="e-photo"></span></fieldset>
   <p class="fnote">המידע בטופס ישמש רק לטיפול בבקשה ולמשלוח הציוד. הוא נשלח למייל של מיזם דרכי טל, ומועבר הלאה רק לצורך המשלוח בדואר. מסירת המידע אינה חובה, אבל בלעדיו לא נוכל לשלוח את הציוד. <button type="button" class="linkbtn" data-open="privacy">מדיניות הפרטיות</button></p>
   <div class="err" id="err" role="alert"></div>
+  <p class="reqnote fnote2">אספקת הציוד תלויה בהיקף התרומות, ולכן איננו יכולים להתחייב לספק כל בקשה. אנחנו מתעדפים את הבקשות לפי מידת החשיבות שלהן.</p>
   <p class="selsum" id="selsum" aria-live="polite">עוד לא נבחר ציוד.</p>
   <button class="btn main" type="submit" id="send">שליחת הבקשה</button>
  </form>
@@ -685,7 +688,7 @@ nav .navsep{width:1px;align-self:stretch;margin:8px 6px;background:var(--line)}
  <div class="faq">
   <details><summary>מי יכול לבקש ציוד?</summary><p>מחנכים ומחנכות של כיתות אגף שחר בלבד, עבור התלמידים בכיתה שלהם.</p></details>
   <details><summary>כמה זה עולה למחנך או לבית הספר?</summary><p>כלום. הציוד, ערכת המחנך ומחולל השקופיות ניתנים בחינם.</p></details>
-  <details><summary>מה קורה אחרי ששולחים בקשה, ומתי הציוד מגיע?</summary><p>הבקשה מגיעה אלינו למייל, אנחנו חוזרים אליכם לתיאום, והציוד נשלח בדואר בהקדם האפשרי.</p></details>
+  <details><summary>מה קורה אחרי ששולחים בקשה, ומתי הציוד מגיע?</summary><p>הבקשה מגיעה אלינו למייל, אנחנו חוזרים אליכם לתיאום, והציוד נשלח בדואר בהקדם האפשרי. אספקת הציוד תלויה בהיקף התרומות, ולכן איננו יכולים להתחייב לספק כל בקשה. אנחנו מתעדפים את הבקשות לפי מידת החשיבות שלהן.</p></details>
   <details><summary>הכסף עובר לתלמידים?</summary><p>לא. אנחנו קונים בדיוק את מה שהמחנך ביקש ושולחים לכיתה.</p></details>
   <details><summary>האם התרומה מוכרת לצורכי מס?</summary><p>אנחנו בתהליך הסדרה להכרה לפי סעיף 46. ההכרה תהיה בכפוף להשלמת ההסדרה ולאישור. בינתיים התרומות הכספיות עוד לא פתוחות, ואפשר לתרום ציוד או להתנדב.</p></details>
   <details><summary>אפשר לתרום ציוד יד שנייה?</summary><p>כן, כל עוד הוא במצב טוב. גם מחשבים וציוד טכנולוגי מחברות שהתחדשו או כבר לא זקוקות להם. <a href="#help">מה אנחנו מחפשים עכשיו</a></p></details>
@@ -936,7 +939,7 @@ $("f").addEventListener("submit", e => {
   const finish = ok => {
    const mail = `mailto:${FORM_EMAIL}?subject=${encodeURIComponent("בקשת ציוד " + num)}&body=${encodeURIComponent(text)}`;
    $("donehd").textContent = ok ? "✓ הבקשה נשלחה" : "הבקשה עוד לא נשלחה";
-   $("sendtxt").textContent = ok ? `הבקשה הגיעה אלינו למייל. נחזור אליכם בהקדם. מספר הבקשה שלכם: ${num}` : `לא הצלחנו לשלוח את הבקשה כרגע. אפשר לשלוח אותה במייל בלחיצה על הכפתור, או להעתיק את הטקסט ולשלוח אותו ל-${FORM_EMAIL}.`;
+   $("sendtxt").textContent = ok ? `הבקשה הגיעה אלינו למייל. נחזור אליכם בהקדם. מספר הבקשה שלכם: ${num}. חשוב לדעת: אספקת הציוד תלויה בהיקף התרומות, ואנחנו מתעדפים בקשות לפי מידת החשיבות שלהן.` : `לא הצלחנו לשלוח את הבקשה כרגע. אפשר לשלוח אותה במייל בלחיצה על הכפתור, או להעתיק את הטקסט ולשלוח אותו ל-${FORM_EMAIL}.`;
    $("wa").href = mail; $("wa").removeAttribute("target"); $("wa").style.display = ok ? "none" : "";
    const pm = `mailto:${FORM_EMAIL}?subject=${encodeURIComponent("תמונות לבקשה " + num)}`;
    $("photonote").innerHTML = (n ? `<b>יש לכם ${n} תמונות לשלוח:</b> ` : `<b>תמונות:</b> את התמונה של התלמידים עם הציוד, ותמונות נוספות אם יש, `) + `שלחו במייל בלבד לכתובת <a href="${pm}" dir="ltr">${FORM_EMAIL}</a>, ובנושא כתבו את מספר הבקשה (${num}).`;
