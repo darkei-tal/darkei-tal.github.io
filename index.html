@@ -346,7 +346,7 @@ nav .navsep{width:1px;align-self:stretch;margin:8px 6px;background:var(--line)}
 .help{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:16px;padding:18px}
 .help .ic{font-size:30px;line-height:1}.help b{font:700 19px Rubik,Assistant,sans-serif}.help p{margin:0;color:var(--mute)}.help a{margin-top:auto;padding-top:6px;font-weight:700;color:var(--blue);min-height:44px;display:inline-flex;align-items:center}
 @media(max-width:760px){.educards{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){nav .navsep,nav a[href="#mission"],nav a[href="#donate"],nav a[href="#request"],nav a[href="#generator"],nav a[href="#contact"]{display:none}}
+@media(max-width:600px){nav .navsep,nav a[href="#mission"],nav a[href="#donate"],nav a[href="#request"],nav a[href="https://darkei-tal.github.io/kvunot/"],nav a[href="#contact"]{display:none}}
 #mailtpl{white-space:pre-wrap;background:#fff;color:#11204a;border-radius:12px;padding:12px 14px;font:15px/1.6 Assistant,sans-serif;margin:10px 0 0;max-height:260px;overflow:auto}
 
 .ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px;scroll-margin-top:80px}
@@ -420,7 +420,7 @@ nav .navsep{width:1px;align-self:stretch;margin:8px 6px;background:var(--line)}
 <body>
 <a class="skip" href="#main">דלג לתוכן</a>
 <nav><div class="wrap">
- <a href="#tal">מי היה טל?</a><a href="#mission">המיזם</a><a href="#donate">תרומות והתנדבות</a><span class="navsep" aria-hidden="true"></span><a href="#educators">למחנכים</a><a href="#request">בקשת ציוד</a><a href="#kit">ערכת המחנך</a><a href="#generator">מחולל השקופיות</a><a href="#contact">צרו קשר</a>
+ <a href="#tal">מי היה טל?</a><a href="#mission">המיזם</a><a href="#donate">תרומות והתנדבות</a><span class="navsep" aria-hidden="true"></span><a href="#educators">למחנכים</a><a href="#request">בקשת ציוד</a><a href="#kit">ערכת המחנך</a><a href="https://darkei-tal.github.io/kvunot/" target="_blank" rel="noopener">מחולל השקופיות</a><a href="#contact">צרו קשר</a>
  <a class="give" href="#donate">לתרומה</a>
 </div></nav>
 <main id="main" tabindex="-1">
@@ -547,7 +547,7 @@ nav .navsep{width:1px;align-self:stretch;margin:8px 6px;background:var(--line)}
  <div class="educards">
   <a class="educard" href="#request" aria-controls="request" aria-expanded="false"><span class="freetag">בחינם</span><b>בקשת ציוד לכיתה</b><span>למחנכי כיתות אגף שחר: מחשבון, ספר לימוד, תיק ועוד ציוד לימודי, שנשלח בדואר ישירות לכיתה.</span><em>לבקשת ציוד ←</em></a>
   <a class="educard" href="#kit" aria-controls="kit" aria-expanded="false"><span class="freetag">בחינם</span><b>ערכת המחנך</b><span>כלים, נהלים והודעות מוכנות לעבודה עם נוער בסיכון: איתור, התערבות ומעקב.</span><em>למעבר לערכה ←</em></a>
-  <a class="educard" href="#generator" aria-controls="generator" aria-expanded="false"><span class="freetag">בחינם</span><b>מחולל השקופיות</b><span>מצגת לישיבה פדגוגית ודף אישי לכל תלמיד, ישירות מקובץ האקסל.</span><em>למעבר למחולל ←</em></a>
+  <a class="educard" href="https://darkei-tal.github.io/kvunot/" target="_blank" rel="noopener"><span class="freetag">בחינם</span><b>מחולל השקופיות</b><span>מצגת לישיבה פדגוגית ודף אישי לכל תלמיד, ישירות מקובץ האקסל.</span><em>למעבר למחולל <span class="sr">(נפתח בלשונית חדשה)</span>←</em></a>
  </div>
 </div></section>
 
@@ -683,31 +683,6 @@ nav .navsep{width:1px;align-self:stretch;margin:8px 6px;background:var(--line)}
   <div id="kpanel" role="tabpanel" tabindex="0"></div>
  </div>
 </div></section>
-<section class="band soft fold" id="generator"><div class="wrap">
- <h2>מחולל השקופיות לישיבות פדגוגיות</h2>
- <div class="duo solo">
-  <div class="duocard" id="tool" hidden>
-      <h3>מצגת לישיבה ודף אישי לכל תלמיד</h3>
-   <p>מעלים את קובץ האקסל שהמורים מילאו, ומקבלים מצגת מוכנה לישיבה: סקירה כיתתית ושקופית לכל תלמיד. אחרי הישיבה מקבלים דף מסכם ושקופית התקדמות לבגרות.</p>
-   <p class="freeline">בחינם · בלי הרשמה · בלי התקנה</p>
-   <div class="toolbtns"><a class="btn gold" id="toollink" href="#" target="_blank" rel="noopener">למעבר למחולל בחינם</a><button type="button" class="vidlink" id="vidopen"><span aria-hidden="true">▶</span> סרטון הסבר (30 שניות)</button></div>
-   <p class="note" style="margin:10px 0 0">הקבצים נקראים בדפדפן בלבד ולא נשמרים בשום מקום.</p>
-  </div>
- </div>
- <ul class="gbenefits">
-  <li><b>חוסך את הכנת המצגת:</b> במקום לבנות שקופית לכל תלמיד ביד, מעלים קובץ אחד ומורידים מצגת מוכנה תוך שניות.</li>
-  <li><b>ישיבה ממוקדת:</b> כל הצוות רואה את אותה תמונה, כיתה ותלמיד, באותו מבנה.</li>
-  <li><b>המשך לתלמיד:</b> אחרי הישיבה, דף אישי ומעודד לכל תלמיד עם המשימות והצעדים הבאים.</li>
-  <li><b>פרטיות:</b> הקובץ נקרא בדפדפן בלבד ולא נשלח לשום שרת.</li>
- </ul>
- <h3 class="kprevh">מה מקבלים</h3>
- <div class="gshots">
-  <figure><img src="img/gen-class.jpg" width="1000" height="563" loading="lazy" decoding="async" alt="שקופית תמונת מצב כיתתית: מספר התלמידים לפי מצב הנוכחות, גרף נוכחות בכל מקצוע ותובנות"><figcaption><b>תמונת מצב כיתתית</b>נוכחות בכל מקצוע ותובנות לפתיחת הישיבה</figcaption></figure>
-  <figure><img src="img/gen-student-slide.jpg" width="1000" height="563" loading="lazy" decoding="async" alt="שקופית לתלמיד בישיבה: ציונים ונוכחות בכל מקצוע, ביקור סדיר, מוטיבציה, המלצות והחלטת הישיבה"><figcaption><b>שקופית לכל תלמיד</b>ציונים, נוכחות, המלצות והחלטת הישיבה</figcaption></figure>
-  <figure><img src="img/gen-student-page.jpg" width="1000" height="563" loading="lazy" decoding="async" alt="דף אישי לתלמיד: ברכה אישית, אחוז ההתקדמות לתעודה, המשימות שנשארו, החלום, החוזקות והצעדים הבאים"><figcaption><b>דף אישי לתלמיד</b>נשלח לתלמיד אחרי הישיבה</figcaption></figure>
- </div>
- <p class="note gnote">הדוגמאות נוצרו במחולל מכיתה לדוגמה עם נתונים דמיוניים.</p>
-</div></section>
 <section class="band soft" id="faq"><div class="wrap">
  <h2>שאלות נפוצות</h2>
  <div class="faq">
@@ -800,7 +775,7 @@ nav .navsep{width:1px;align-self:stretch;margin:8px 6px;background:var(--line)}
 <script>(()=>{const r=document.querySelector(".road"),svg=r&&r.querySelector("svg"),p=svg&&svg.querySelector(".trail"),src=document.querySelector(".logo img");if(!p||!src||!svg.getCurrentTime)return;const img=document.createElement("img");img.className="roadlogo";img.alt="";img.src=src.src;r.appendChild(img);const L=p.getTotalLength(),D=6.5,K=.77;const step=()=>{const t=svg.getCurrentTime()%D,f=Math.min(t/(D*K),1),pt=p.getPointAtLength(f*L),b=svg.getBoundingClientRect(),rb=r.getBoundingClientRect();if(b.width){img.style.left=(b.left-rb.left+pt.x/1000*b.width)+"px";img.style.top=(b.top-rb.top+pt.y/90*b.height)+"px"}requestAnimationFrame(step)};step()})();</script>
 <div class="vidmodal" id="vidmodal" hidden role="dialog" aria-modal="true" aria-label="סרטון הסבר על המחולל"><div class="vidbox"><button type="button" class="vidclose" id="vidclose" aria-label="סגירת הסרטון">✕ סגירה</button><iframe id="vidframe" title="סרטון הסבר: איך עובד המחולל" allow="autoplay"></iframe></div></div>
 <script>(()=>{const m=document.getElementById("vidmodal"),f=document.getElementById("vidframe"),o=document.getElementById("vidopen");if(!o)return;const close=()=>{m.hidden=true;f.removeAttribute("src");document.body.style.overflow="";o.focus()};o.addEventListener("click",()=>{f.src="https://darkei-tal.github.io/kvunot/demo.html";m.hidden=false;document.body.style.overflow="hidden";document.getElementById("vidclose").focus()});document.getElementById("vidclose").addEventListener("click",close);m.addEventListener("click",e=>{if(e.target===m)close()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!m.hidden)close()})})();</script>
-<script>(()=>{const ids=["request","kit","generator"],sec=id=>document.getElementById(id);
+<script>(()=>{const ids=["request","kit"],sec=id=>document.getElementById(id);
 const show=(id,scroll)=>{ids.forEach(x=>{const s=sec(x);if(s)s.classList.toggle("open",x===id)});document.querySelectorAll(".educard").forEach(c=>c.setAttribute("aria-expanded",String(c.getAttribute("aria-controls")===id)));if(scroll){const s=sec(id);if(s)s.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}};
 const owner=hash=>{const el=hash&&hash.length>1&&document.getElementById(hash.slice(1));if(!el)return null;const s=el.closest("section.fold");return s&&ids.includes(s.id)?s.id:null};
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=owner(a.getAttribute("href"));if(!id)return;e.preventDefault();show(id,true);history.replaceState(null,"",a.getAttribute("href"))},true);
@@ -831,7 +806,7 @@ const waLink = t => PHONE ? `https://wa.me/${PHONE}?text=${encodeURIComponent(t)
 const copyText = async (t, ok, fail) => { try { await navigator.clipboard.writeText(t); ok(); } catch(e) { fail(); } };
 
 /* educators tool card */
-if (TOOL_URL) { $("toollink").href = TOOL_URL; $("tool").hidden = false; }
+/* מחולל השקופיות: ההסבר נמצא בדף המחולל עצמו (TOOL_URL) */
 /* dialogs */
 document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => { const d = $(b.dataset.open); if (d.showModal) d.showModal(); else d.setAttribute("open",""); }));
 document.querySelectorAll("dialog [data-close]").forEach(b => b.addEventListener("click", () => b.closest("dialog").close()));
