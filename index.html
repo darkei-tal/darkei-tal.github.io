@@ -67,6 +67,7 @@ nav{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 94%,t
 nav .wrap{display:flex;align-items:center;gap:6px;padding:8px max(5vw,16px);flex-wrap:wrap}
 nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none;font-weight:600;padding:0 12px;border-radius:8px}
 nav a:hover{background:var(--soft)}
+.navlinks{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
 nav .give{margin-inline-start:auto;background:var(--gold);color:#1b1503;border-radius:999px;padding:0 20px;font-weight:700}
 nav .give:hover{background:#f0b947}
 /* hero */
@@ -349,7 +350,7 @@ nav .navsep{width:1px;align-self:stretch;margin:8px 6px;background:var(--line)}
 .help{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:16px;padding:18px}
 .help .ic{font-size:30px;line-height:1}.help b{font:700 19px Rubik,Assistant,sans-serif}.help p{margin:0;color:var(--mute)}.help a{margin-top:auto;padding-top:6px;font-weight:700;color:var(--blue);min-height:44px;display:inline-flex;align-items:center}
 @media(max-width:760px){.educards{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){nav .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:6px 12px;gap:0}nav .wrap::-webkit-scrollbar{display:none}nav a{flex:none;white-space:nowrap}nav .navsep{margin:8px 4px}nav .give{position:sticky;left:0;margin-inline-start:10px;box-shadow:10px 0 0 0 var(--bg)}}
+@media(max-width:600px){nav .wrap{flex-wrap:nowrap;padding:6px 12px;gap:8px}.navlinks{flex:1 1 auto;flex-wrap:nowrap;gap:0;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(to left,#000 85%,transparent);mask-image:linear-gradient(to left,#000 85%,transparent)}.navlinks::-webkit-scrollbar{display:none}nav a{flex:none;white-space:nowrap}nav .navsep{margin:8px 4px}nav .give{flex:none;margin-inline-start:0}}
 #mailtpl{white-space:pre-wrap;background:#fff;color:#11204a;border-radius:12px;padding:12px 14px;font:15px/1.6 Assistant,sans-serif;margin:10px 0 0;max-height:260px;overflow:auto}
 
 .ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px;scroll-margin-top:80px}
@@ -422,7 +423,7 @@ nav .navsep{width:1px;align-self:stretch;margin:8px 6px;background:var(--line)}
 <body>
 <a class="skip" href="#main">דלג לתוכן</a>
 <nav><div class="wrap">
- <a href="#tal">מי היה טל?</a><a href="#mission">המיזם</a><a href="#donate">תרומות והתנדבות</a><span class="navsep" aria-hidden="true"></span><a href="#educators">למחנכים</a><a href="#request">בקשת ציוד</a><a href="#kit">ערכת המחנך</a><a href="https://darkei-tal.github.io/kvunot/" target="_blank" rel="noopener">מחולל השקופיות</a><a href="#contact">צרו קשר</a>
+ <div class="navlinks"><a href="#tal">מי היה טל?</a><a href="#mission">המיזם</a><a href="#donate">תרומות והתנדבות</a><span class="navsep" aria-hidden="true"></span><a href="#educators">למחנכים</a><a href="#request">בקשת ציוד</a><a href="#kit">ערכת המחנך</a><a href="https://darkei-tal.github.io/kvunot/" target="_blank" rel="noopener">מחולל השקופיות</a><a href="#contact">צרו קשר</a></div>
  <a class="give" href="#donate">לתרומה</a>
 </div></nav>
 <main id="main" tabindex="-1">
