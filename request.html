@@ -120,6 +120,8 @@ nav .give:hover{background:#f0b947}
 .pay button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:150px;padding:18px 10px;border-radius:20px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 19px Rubik,sans-serif;cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s}
 .pay button:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 18px 30px -20px rgba(15,35,80,.5)}
 .pay button.top{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pay button:disabled,.pay button[aria-disabled="true"]{opacity:.5;filter:grayscale(1);cursor:not-allowed;transform:none;box-shadow:none;background:var(--bg);color:var(--ink);border-color:var(--line);border-style:dashed}
+.pay button:disabled small{color:var(--mute)}
 .pay svg{width:46px;height:46px}
 .pay small{font:400 14px Assistant,sans-serif;color:var(--mute)}.pay .top small{color:#c8d6f3}
 #paymsg{min-height:1.6em;font-weight:700;color:var(--blue);margin-top:12px}
@@ -355,7 +357,15 @@ nav .navsep{width:1px;align-self:stretch;margin:8px 6px;background:var(--line)}
 .way .pay{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.way .pay button{min-height:96px;font-size:16px}
 .way .soon{margin-top:12px;padding:14px 16px;border-width:1.5px;border-radius:14px;max-width:none}.way .soon h3{font-size:18px;margin:0 0 4px}.way .soon p{margin:0;font-size:15px}
 @media(max-width:900px){.ways{grid-template-columns:minmax(0,1fr)}}
-.igroups{display:grid;gap:16px}.igroup h4{font:700 16px Rubik,Assistant,sans-serif;color:var(--blue);margin:0 0 8px}
+.igroups{display:grid;gap:10px}.igroup{border:1.5px solid var(--line);border-radius:14px;background:var(--card)}
+.igroup>summary{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:48px;padding:10px 14px;cursor:pointer;list-style:none;font:700 17px Rubik,Assistant,sans-serif;color:var(--blue)}
+.igroup>summary::-webkit-details-marker{display:none}
+.igroup>summary::before{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 0 2.5px 2.5px;transform:rotate(45deg);margin-left:6px;transition:transform .15s}
+.igroup[open]>summary::before{transform:rotate(-45deg)}
+.igroup .ign{font:400 14px Assistant,sans-serif;color:var(--mute)}
+.igroup .igc{margin-inline-start:auto;font:700 14px Assistant,sans-serif;color:var(--ink);background:color-mix(in srgb,var(--gold) 30%,var(--card));border-radius:999px;padding:2px 10px}.igroup .igc:empty{display:none}
+.igroup>.items{padding:0 12px 12px}
+@media(prefers-reduced-motion:reduce){.igroup>summary::before{transition:none}}
 .selsum{margin:4px 0 12px;padding:10px 14px;border-radius:12px;background:var(--soft);color:var(--mute);font-weight:600}.selsum.on{color:var(--ink);background:color-mix(in srgb,var(--blue) 10%,var(--card))}
 .kfacts{display:flex;flex-wrap:wrap;gap:8px 10px;margin:22px 0 0}.kfacts span{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600}.kfacts b{font-family:Rubik,sans-serif;color:var(--blue)}
 .kfacts .kfree{background:#e8f7ef;border-color:#bfe5d1;color:#067647;font-weight:700}
@@ -412,6 +422,7 @@ nav .navsep{width:1px;align-self:stretch;margin:8px 6px;background:var(--line)}
   <p>מי שהכיר את טל מספר על אדם שהכניס איתו לכל מקום אור, שמחה ואנרגיה טובה. אדם שידע לחבר בין אנשים, לראות את מי שסביבו ולגרום לכל אחד להרגיש שייך.</p>
   <p>דרכי טל נולדה מתוך הרצון להמשיך את הדרך הזו. להמשיך להפיץ את האור שטל הביא איתו, לראות את מי שזקוק לעזרה, להושיט יד ולדאוג שאף אחד לא יישאר מאחור.</p>
   <p style="font:700 19px Rubik,Assistant,sans-serif;color:var(--blue)">כי הדרך של טל ממשיכה דרך המעשים שלנו.</p>
+  <!-- קישור לאתר יזכור: להדביק את הכתובת המדויקת בתוך href="..." בשורה הבאה -->
   <p><a href="https://www.izkor.gov.il/%D7%98%D7%9C%20%D7%9E%D7%95%D7%91%D7%A9%D7%95%D7%91%D7%99%D7%A5/en_a363c8437069cacf3dd20afb793c3650" target="_blank" rel="noopener" style="font-weight:700">להיכרות נוספת עם סיפור חייו של טל באתר יזכור ←</a></p>
   </div>
  </div>
@@ -436,7 +447,6 @@ nav .navsep{width:1px;align-self:stretch;margin:8px 6px;background:var(--line)}
    <path d="M985 70 C 860 20, 760 120, 640 70 S 400 20, 300 70 S 110 120, 15 70" fill="none" stroke="#e6a92e" stroke-width="4" stroke-linecap="round"/>
    <path class="trail" d="M985 45 C 860 -5, 760 95, 640 45 S 400 -5, 300 45 S 110 95, 15 45" pathLength="100" fill="none" stroke="#e6a92e" stroke-width="6" stroke-linecap="round" stroke-dasharray="100 100" stroke-dashoffset="100"><animate attributeName="stroke-dashoffset" values="100;0;0" keyTimes="0;0.77;1" dur="6.5s" repeatCount="indefinite"/></path>
   </svg>
-  <img class="roadlogo" alt="" hidden>
  </div>
  <div class="stops">
   <div class="stop"><b>1</b><p>המחנך/ת מזהה צורך ומגיש/ה בקשה לציוד עבור התלמיד.</p></div>
@@ -562,7 +572,7 @@ nav .navsep{width:1px;align-self:stretch;margin:8px 6px;background:var(--line)}
    <label class="f" style="margin-top:14px">כתובת למשלוח בדואר <span class="req">(חובה)</span> <small>(רחוב, מספר, מיקוד)</small><input id="addr" required maxlength="120" autocomplete="street-address" aria-describedby="e-addr"><span class="ferr" id="e-addr"></span></label>
   </fieldset>
   <fieldset><legend>איזה ציוד צריך? <small style="font:400 15px Assistant">בחרו כמויות</small></legend>
-   <div id="items" class="igroups"><div class="igroup" role="group" aria-label="ללימודים ולבחינות"><h4>ללימודים ולבחינות</h4><div class="items"><div class="item" id="it-calc" data-k="calc" data-n="מחשבון"><div class="nm">מחשבון<small>מדעי / לבגרות</small></div><div class="qty"><button type="button" data-k="calc" data-d="1" aria-label="הוספת מחשבון">+</button><output id="q-calc" aria-live="polite" aria-label="כמות מחשבון">0</output><button type="button" data-k="calc" data-d="-1" aria-label="הפחתת מחשבון">−</button></div></div><div class="item" id="it-geo" data-k="geo" data-n="ערכת גאומטריה"><div class="nm">ערכת גאומטריה<small>סרגל, מחוגה, מד זווית</small></div><div class="qty"><button type="button" data-k="geo" data-d="1" aria-label="הוספת ערכת גאומטריה">+</button><output id="q-geo" aria-live="polite" aria-label="כמות ערכת גאומטריה">0</output><button type="button" data-k="geo" data-d="-1" aria-label="הפחתת ערכת גאומטריה">−</button></div></div><div class="item" id="it-dict" data-k="dict" data-n="מילונית"><div class="nm">מילונית<small>אנגלית–עברית</small></div><div class="qty"><button type="button" data-k="dict" data-d="1" aria-label="הוספת מילונית">+</button><output id="q-dict" aria-live="polite" aria-label="כמות מילונית">0</output><button type="button" data-k="dict" data-d="-1" aria-label="הפחתת מילונית">−</button></div></div><div class="item" id="it-ears" data-k="ears" data-n="אוזניות"><div class="nm">אוזניות<small>לבחינות שמע באנגלית</small></div><div class="qty"><button type="button" data-k="ears" data-d="1" aria-label="הוספת אוזניות">+</button><output id="q-ears" aria-live="polite" aria-label="כמות אוזניות">0</output><button type="button" data-k="ears" data-d="-1" aria-label="הפחתת אוזניות">−</button></div></div></div></div><div class="igroup" role="group" aria-label="ספרים"><h4>ספרים</h4><div class="items"><div class="item" id="it-book" data-k="book" data-n="ספר לימוד"><div class="nm">ספר לימוד<small>פרטו למטה</small></div><div class="qty"><button type="button" data-k="book" data-d="1" aria-label="הוספת ספר לימוד">+</button><output id="q-book" aria-live="polite" aria-label="כמות ספר לימוד">0</output><button type="button" data-k="book" data-d="-1" aria-label="הפחתת ספר לימוד">−</button></div></div><div class="item" id="it-tanakh" data-k="tanakh" data-n="תנ״ך"><div class="nm">תנ״ך<small>מלא</small></div><div class="qty"><button type="button" data-k="tanakh" data-d="1" aria-label="הוספת תנ״ך">+</button><output id="q-tanakh" aria-live="polite" aria-label="כמות תנ״ך">0</output><button type="button" data-k="tanakh" data-d="-1" aria-label="הפחתת תנ״ך">−</button></div></div></div></div><div class="igroup" role="group" aria-label="ציוד בסיסי לכיתה"><h4>ציוד בסיסי לכיתה</h4><div class="items"><div class="item" id="it-bag" data-k="bag" data-n="תיק"><div class="nm">תיק<small>תיק גב לבית הספר</small></div><div class="qty"><button type="button" data-k="bag" data-d="1" aria-label="הוספת תיק">+</button><output id="q-bag" aria-live="polite" aria-label="כמות תיק">0</output><button type="button" data-k="bag" data-d="-1" aria-label="הפחתת תיק">−</button></div></div><div class="item" id="it-notes" data-k="notes" data-n="מחברת"><div class="nm">מחברת</div><div class="qty"><button type="button" data-k="notes" data-d="1" aria-label="הוספת מחברת">+</button><output id="q-notes" aria-live="polite" aria-label="כמות מחברת">0</output><button type="button" data-k="notes" data-d="-1" aria-label="הפחתת מחברת">−</button></div></div><div class="item" id="it-pens" data-k="pens" data-n="ערכת כתיבה"><div class="nm">ערכת כתיבה<small>עטים, עפרונות, מחק</small></div><div class="qty"><button type="button" data-k="pens" data-d="1" aria-label="הוספת ערכת כתיבה">+</button><output id="q-pens" aria-live="polite" aria-label="כמות ערכת כתיבה">0</output><button type="button" data-k="pens" data-d="-1" aria-label="הפחתת ערכת כתיבה">−</button></div></div><div class="item" id="it-binder" data-k="binder" data-n="קלסר"><div class="nm">קלסר<small>כולל דפים</small></div><div class="qty"><button type="button" data-k="binder" data-d="1" aria-label="הוספת קלסר">+</button><output id="q-binder" aria-live="polite" aria-label="כמות קלסר">0</output><button type="button" data-k="binder" data-d="-1" aria-label="הפחתת קלסר">−</button></div></div><div class="item" id="it-locker" data-k="locker" data-n="לוקר"><div class="nm">לוקר</div><div class="qty"><button type="button" data-k="locker" data-d="1" aria-label="הוספת לוקר">+</button><output id="q-locker" aria-live="polite" aria-label="כמות לוקר">0</output><button type="button" data-k="locker" data-d="-1" aria-label="הפחתת לוקר">−</button></div></div></div></div><div class="igroup" role="group" aria-label="לטיול השנתי"><h4>לטיול השנתי</h4><div class="items"><div class="item" id="it-sleep" data-k="sleep" data-n="שק שינה"><div class="nm">שק שינה<small>לטיול שנתי</small></div><div class="qty"><button type="button" data-k="sleep" data-d="1" aria-label="הוספת שק שינה">+</button><output id="q-sleep" aria-live="polite" aria-label="כמות שק שינה">0</output><button type="button" data-k="sleep" data-d="-1" aria-label="הפחתת שק שינה">−</button></div></div><div class="item" id="it-hat" data-k="hat" data-n="כובע"><div class="nm">כובע<small>לטיול / לשמש</small></div><div class="qty"><button type="button" data-k="hat" data-d="1" aria-label="הוספת כובע">+</button><output id="q-hat" aria-live="polite" aria-label="כמות כובע">0</output><button type="button" data-k="hat" data-d="-1" aria-label="הפחתת כובע">−</button></div></div></div></div></div>
+   <div id="items" class="igroups"><details class="igroup" open><summary><span class="igt">ציוד למידה בסיסי</span> <span class="ign">(6 פריטים)</span><span class="igc" data-g="0"></span></summary><div class="items" role="group" aria-label="ציוד למידה בסיסי"><div class="item" id="it-bag" data-k="bag" data-n="תיק"><div class="nm">תיק<small>תיק גב לבית הספר</small></div><div class="qty"><button type="button" data-k="bag" data-d="1" aria-label="הוספת תיק">+</button><output id="q-bag" aria-live="polite" aria-label="כמות תיק">0</output><button type="button" data-k="bag" data-d="-1" aria-label="הפחתת תיק">−</button></div></div><div class="item" id="it-notes" data-k="notes" data-n="מחברת"><div class="nm">מחברת</div><div class="qty"><button type="button" data-k="notes" data-d="1" aria-label="הוספת מחברת">+</button><output id="q-notes" aria-live="polite" aria-label="כמות מחברת">0</output><button type="button" data-k="notes" data-d="-1" aria-label="הפחתת מחברת">−</button></div></div><div class="item" id="it-pens" data-k="pens" data-n="ערכת כתיבה"><div class="nm">ערכת כתיבה<small>עטים, עפרונות, מחק</small></div><div class="qty"><button type="button" data-k="pens" data-d="1" aria-label="הוספת ערכת כתיבה">+</button><output id="q-pens" aria-live="polite" aria-label="כמות ערכת כתיבה">0</output><button type="button" data-k="pens" data-d="-1" aria-label="הפחתת ערכת כתיבה">−</button></div></div><div class="item" id="it-binder" data-k="binder" data-n="קלסר"><div class="nm">קלסר<small>כולל דפים</small></div><div class="qty"><button type="button" data-k="binder" data-d="1" aria-label="הוספת קלסר">+</button><output id="q-binder" aria-live="polite" aria-label="כמות קלסר">0</output><button type="button" data-k="binder" data-d="-1" aria-label="הפחתת קלסר">−</button></div></div><div class="item" id="it-geo" data-k="geo" data-n="ערכת גאומטריה"><div class="nm">ערכת גאומטריה<small>סרגל, מחוגה, מד זווית</small></div><div class="qty"><button type="button" data-k="geo" data-d="1" aria-label="הוספת ערכת גאומטריה">+</button><output id="q-geo" aria-live="polite" aria-label="כמות ערכת גאומטריה">0</output><button type="button" data-k="geo" data-d="-1" aria-label="הפחתת ערכת גאומטריה">−</button></div></div><div class="item" id="it-locker" data-k="locker" data-n="לוקר"><div class="nm">לוקר</div><div class="qty"><button type="button" data-k="locker" data-d="1" aria-label="הוספת לוקר">+</button><output id="q-locker" aria-live="polite" aria-label="כמות לוקר">0</output><button type="button" data-k="locker" data-d="-1" aria-label="הפחתת לוקר">−</button></div></div></div></details><details class="igroup"><summary><span class="igt">ספרים וציוד לבגרויות</span> <span class="ign">(5 פריטים)</span><span class="igc" data-g="1"></span></summary><div class="items" role="group" aria-label="ספרים וציוד לבגרויות"><div class="item" id="it-book" data-k="book" data-n="ספר לימוד"><div class="nm">ספר לימוד<small>פרטו למטה</small></div><div class="qty"><button type="button" data-k="book" data-d="1" aria-label="הוספת ספר לימוד">+</button><output id="q-book" aria-live="polite" aria-label="כמות ספר לימוד">0</output><button type="button" data-k="book" data-d="-1" aria-label="הפחתת ספר לימוד">−</button></div></div><div class="item" id="it-tanakh" data-k="tanakh" data-n="תנ״ך"><div class="nm">תנ״ך<small>מלא</small></div><div class="qty"><button type="button" data-k="tanakh" data-d="1" aria-label="הוספת תנ״ך">+</button><output id="q-tanakh" aria-live="polite" aria-label="כמות תנ״ך">0</output><button type="button" data-k="tanakh" data-d="-1" aria-label="הפחתת תנ״ך">−</button></div></div><div class="item" id="it-calc" data-k="calc" data-n="מחשבון"><div class="nm">מחשבון<small>מדעי / לבגרות</small></div><div class="qty"><button type="button" data-k="calc" data-d="1" aria-label="הוספת מחשבון">+</button><output id="q-calc" aria-live="polite" aria-label="כמות מחשבון">0</output><button type="button" data-k="calc" data-d="-1" aria-label="הפחתת מחשבון">−</button></div></div><div class="item" id="it-dict" data-k="dict" data-n="מילונית"><div class="nm">מילונית<small>אנגלית–עברית</small></div><div class="qty"><button type="button" data-k="dict" data-d="1" aria-label="הוספת מילונית">+</button><output id="q-dict" aria-live="polite" aria-label="כמות מילונית">0</output><button type="button" data-k="dict" data-d="-1" aria-label="הפחתת מילונית">−</button></div></div><div class="item" id="it-ears" data-k="ears" data-n="אוזניות"><div class="nm">אוזניות<small>לבחינות שמע באנגלית</small></div><div class="qty"><button type="button" data-k="ears" data-d="1" aria-label="הוספת אוזניות">+</button><output id="q-ears" aria-live="polite" aria-label="כמות אוזניות">0</output><button type="button" data-k="ears" data-d="-1" aria-label="הפחתת אוזניות">−</button></div></div></div></details><details class="igroup"><summary><span class="igt">ציוד לטיול השנתי</span> <span class="ign">(2 פריטים)</span><span class="igc" data-g="2"></span></summary><div class="items" role="group" aria-label="ציוד לטיול השנתי"><div class="item" id="it-sleep" data-k="sleep" data-n="שק שינה"><div class="nm">שק שינה<small>לטיול שנתי</small></div><div class="qty"><button type="button" data-k="sleep" data-d="1" aria-label="הוספת שק שינה">+</button><output id="q-sleep" aria-live="polite" aria-label="כמות שק שינה">0</output><button type="button" data-k="sleep" data-d="-1" aria-label="הפחתת שק שינה">−</button></div></div><div class="item" id="it-hat" data-k="hat" data-n="כובע"><div class="nm">כובע<small>לטיול / לשמש</small></div><div class="qty"><button type="button" data-k="hat" data-d="1" aria-label="הוספת כובע">+</button><output id="q-hat" aria-live="polite" aria-label="כמות כובע">0</output><button type="button" data-k="hat" data-d="-1" aria-label="הפחתת כובע">−</button></div></div></div></details></div>
    <label class="f" style="margin-top:14px">פירוט ספרי לימוד <small>(שם הספר, מקצוע, הוצאה)</small><input id="books" maxlength="300"></label>
    <div class="up"><label class="upb">צירוף תמונה של הספר<input type="file" accept="image/*" multiple data-up="books" aria-describedby="uh-books"></label><div class="thumbs" id="th-books"></div></div>
    <p class="uphint" id="uh-books" aria-live="polite">עד 6 תמונות. התמונות לא נשלחות עם הטופס: אחרי השליחה תתבקשו לשלוח אותן במייל.</p>
@@ -581,7 +591,7 @@ nav .navsep{width:1px;align-self:stretch;margin:8px 6px;background:var(--line)}
   <p class="note" style="margin:0 0 6px">מספר בקשה: <span id="num"></span></p>
   <p id="sendtxt"></p>
   <pre id="sum"></pre>
-  <p id="photonote" class="note" style="display:none"><b>יש לכם תמונות מצורפות:</b> אחרי שליחת ההודעה, צרפו אותן גם בצ׳אט הוואטסאפ.</p>
+  <p id="photonote" class="note" style="display:none"><b>תמונות:</b> שולחים במייל בלבד ל-<a href="mailto:darkei.tal@gmail.com">darkei.tal@gmail.com</a>, עם מספר הבקשה בנושא.</p>
   <div class="thumbs" id="donethumbs"></div>
   <div class="row"><a class="btn main" id="wa" href="#" target="_blank" rel="noopener">שליחה במייל</a><button class="btn ghost" id="copy" type="button">העתקת הטקסט</button><button class="btn ghost" id="again" type="button">בקשה חדשה</button></div>
   <p class="note" id="copied" style="margin-top:10px"></p>
@@ -720,7 +730,7 @@ nav .navsep{width:1px;align-self:stretch;margin:8px 6px;background:var(--line)}
   <h3>שירותים חיצוניים</h3>
   <p>הגופנים באתר נטענים מ-Google Fonts, ולכן כתובת ה-IP שלכם נחשפת לגוגל בעת הטעינה. האתר מתארח ב-GitHub Pages של GitHub, שעשויה לאסוף מידע טכני לפי מדיניות הפרטיות שלה.</p>
   <h3>זכויות שלכם</h3>
-  <p>אפשר לבקש לעיין במידע שמסרתם, לתקן אותו או למחוק אותו. <span id="pcontact">לפניות:</span></p>
+  <p>אפשר לבקש לעיין במידע שמסרתם, לתקן אותו או למחוק אותו. <span id="pcontact">לפניות: <a href="mailto:darkei.tal@gmail.com">darkei.tal@gmail.com</a></span></p>
  </div>
 </dialog>
 
@@ -742,12 +752,12 @@ nav .navsep{width:1px;align-self:stretch;margin:8px 6px;background:var(--line)}
    <li>תמונות בגלריה מגיעות ממחנכים, ותיאור התמונה מתבסס על מה שנמסר לנו.</li>
   </ul>
   <h3>נתקלתם בבעיה?</h3>
-  <p>נשמח לשמוע ולתקן. <span id="acontact">רכז/ת הנגישות:</span></p>
+  <p>נשמח לשמוע ולתקן. <span id="acontact">רכז/ת הנגישות: <a href="mailto:darkei.tal@gmail.com">darkei.tal@gmail.com</a></span></p>
  </div>
 </dialog>
 <script>(()=>{document.addEventListener("click",e=>{const a=e.target.closest("a.helpgo");if(!a)return;const t=a.dataset.msg||"",pre=document.getElementById("mailtpl"),note=document.getElementById("mailcopied");if(!pre||!note)return;pre.textContent=t;pre.hidden=false;const say=x=>{note.textContent=x};say("זה הנוסח המוצע להודעה. שלחו אותו מהמייל שלכם לכתובת שלמעלה.");if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>say("נוסח ההודעה הועתק ✓ הדביקו אותו במייל חדש לכתובת שלמעלה, והשלימו את הפרטים."),()=>{})})})();</script>
 
-<script>(()=>{const r=document.querySelector(".road"),svg=r&&r.querySelector("svg"),p=svg&&svg.querySelector(".trail"),img=r&&r.querySelector(".roadlogo"),src=document.querySelector(".logo img");if(!p||!img||!src||!svg.getCurrentTime)return;img.src=src.src;img.hidden=false;const L=p.getTotalLength(),D=6.5,K=.77;const step=()=>{const t=svg.getCurrentTime()%D,f=Math.min(t/(D*K),1),pt=p.getPointAtLength(f*L),b=svg.getBoundingClientRect(),rb=r.getBoundingClientRect();if(b.width){img.style.left=(b.left-rb.left+pt.x/1000*b.width)+"px";img.style.top=(b.top-rb.top+pt.y/90*b.height)+"px"}requestAnimationFrame(step)};step()})();</script>
+<script>(()=>{const r=document.querySelector(".road"),svg=r&&r.querySelector("svg"),p=svg&&svg.querySelector(".trail"),src=document.querySelector(".logo img");if(!p||!src||!svg.getCurrentTime)return;const img=document.createElement("img");img.className="roadlogo";img.alt="";img.src=src.src;r.appendChild(img);const L=p.getTotalLength(),D=6.5,K=.77;const step=()=>{const t=svg.getCurrentTime()%D,f=Math.min(t/(D*K),1),pt=p.getPointAtLength(f*L),b=svg.getBoundingClientRect(),rb=r.getBoundingClientRect();if(b.width){img.style.left=(b.left-rb.left+pt.x/1000*b.width)+"px";img.style.top=(b.top-rb.top+pt.y/90*b.height)+"px"}requestAnimationFrame(step)};step()})();</script>
 <div class="vidmodal" id="vidmodal" hidden role="dialog" aria-modal="true" aria-label="סרטון הסבר על המחולל"><div class="vidbox"><button type="button" class="vidclose" id="vidclose" aria-label="סגירת הסרטון">✕ סגירה</button><iframe id="vidframe" title="סרטון הסבר: איך עובד המחולל" allow="autoplay"></iframe></div></div>
 <script>(()=>{const m=document.getElementById("vidmodal"),f=document.getElementById("vidframe"),o=document.getElementById("vidopen");if(!o)return;const close=()=>{m.hidden=true;f.removeAttribute("src");document.body.style.overflow="";o.focus()};o.addEventListener("click",()=>{f.src="https://darkei-tal.github.io/kvunot/demo.html";m.hidden=false;document.body.style.overflow="hidden";document.getElementById("vidclose").focus()});document.getElementById("vidclose").addEventListener("click",close);m.addEventListener("click",e=>{if(e.target===m)close()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!m.hidden)close()})})();</script>
 <div class="dock" id="dock"><a class="btn gold" href="./#donate">תרמו לדרכי טל</a></div>
@@ -783,7 +793,7 @@ document.querySelectorAll("dialog").forEach(d => d.addEventListener("click", e =
 {
  const c = [CONTACT.name, CONTACT.phone, CONTACT.email].filter(Boolean).join(" · ");
  const txt = c || (PHONE ? "בוואטסאפ למספר " + PHONE.replace(/^972/, "0") : "פרטי הקשר יפורסמו כאן עם פתיחת המיזם.");
- $("pcontact").textContent = "לפניות: " + txt; $("acontact").textContent = "פנייה בנושא נגישות: " + txt;
+ if (!CONTACT.email) { $("pcontact").textContent = "לפניות: " + txt; $("acontact").textContent = "רכז/ת הנגישות: " + txt; }
 }
 
 /* donate */
@@ -806,9 +816,10 @@ $("bankcopy").addEventListener("click", () => { const t = bankFields.map(([l,k])
 {
  const has = p => p === "bank" ? !!PAY.bank.account : !!PAY[p];
  const btns = [...document.querySelectorAll("#pay button")];
- btns.forEach(b => b.hidden = !has(b.dataset.p));
- const any = btns.some(b => !b.hidden);
- $("pay").hidden = !any; $("paysoon").hidden = any;
+ /* כפתור הופך לפעיל אוטומטית ברגע שממלאים לו קישור/פרטים ב-PAY למעלה */
+ btns.forEach(b => { const on = has(b.dataset.p); b.hidden = false; b.disabled = !on; b.setAttribute("aria-disabled", on ? "false" : "true"); if (!on) b.title = "בקרוב"; });
+ const any = btns.some(b => !b.disabled);
+ $("pay").hidden = false; $("paysoon").hidden = any;
 }
 /* gallery */
 {
@@ -846,12 +857,12 @@ if ("IntersectionObserver" in window) {
 const ITEMS = [...document.querySelectorAll("#items .item")].map(el => [el.dataset.k, el.dataset.n]);
 const qty = {};
 const setQ = (k,v) => { qty[k] = Math.max(0, Math.min(99, v)); $("q-"+k).textContent = qty[k]; $("it-"+k).classList.toggle("on", qty[k] > 0); selSum(); };
-const selSum = () => { const el = $("selsum"); if (!el) return; const ch = ITEMS.filter(([k]) => qty[k] > 0); el.textContent = ch.length ? "נבחרו: " + ch.map(([k,n]) => n + " × " + qty[k]).join(" · ") : "עוד לא נבחר ציוד."; el.classList.toggle("on", ch.length > 0); };
+const selSum = () => { const el = $("selsum"); if (!el) return; const ch = ITEMS.filter(([k]) => qty[k] > 0); el.textContent = ch.length ? "נבחרו: " + ch.map(([k,n]) => n + " × " + qty[k]).join(" · ") : "עוד לא נבחר ציוד."; el.classList.toggle("on", ch.length > 0); document.querySelectorAll("#items .igroup").forEach(g => { const n = [...g.querySelectorAll(".item")].filter(it => qty[it.dataset.k] > 0).length; g.querySelector(".igc").textContent = n ? "נבחרו " + n : ""; }); };
 const fields = ["school","teacher","phone","cls","count","city","addr","books","other"];
 const draftFields = ["school","cls","count","city","books","other"];   // בלי שם, טלפון וכתובת
 const save = () => { try { localStorage.setItem("dt-draft", JSON.stringify({f:Object.fromEntries(draftFields.map(i=>[i,$(i).value])), q:qty})); } catch(e){} };
 $("items").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; setQ(b.dataset.k, (qty[b.dataset.k]||0) + (+b.dataset.d)); save(); });
-try { const d = JSON.parse(localStorage.getItem("dt-draft")||"null"); if (d) { draftFields.forEach(i => { if (d.f && d.f[i]) $(i).value = d.f[i]; }); Object.entries(d.q||{}).forEach(([k,v]) => { if ($("q-"+k)) setQ(k,v); }); } } catch(e){}
+try { const d = JSON.parse(localStorage.getItem("dt-draft")||"null"); if (d) { draftFields.forEach(i => { if (d.f && d.f[i]) $(i).value = d.f[i]; }); Object.entries(d.q||{}).forEach(([k,v]) => { if ($("q-"+k)) setQ(k,v); }); document.querySelectorAll("#items .igroup").forEach(g => { if (g.querySelector(".item.on")) g.open = true; }); } } catch(e){}
 $("f").addEventListener("input", save);
 const ups = {books:[], other:[]};
 const drawThumbs = k => { $("th-"+k).innerHTML = ups[k].map((u,i)=>`<figure><img src="${u.url}" alt="תמונה מצורפת ${i+1}"><button type="button" data-rm="${k}" data-i="${i}" aria-label="הסרת תמונה">×</button></figure>`).join(""); };
@@ -890,7 +901,7 @@ $("f").addEventListener("submit", e => {
   v("cls") ? `כיתה: ${v("cls")}` : null, v("count") ? `מספר תלמידים שצריכים את המוצר: ${v("count")}` : null,
   `כתובת למשלוח: ${v("addr")}, ${v("city")}`, "", "ציוד מבוקש:", ...chosen.map(([k,nm]) => `• ${nm} × ${qty[k]}`),
   v("books") ? `ספרי לימוד: ${v("books")}` : null, v("other") ? `הערות: ${v("other")}` : null, "",
-  n ? `📷 מצורפות ${n} תמונות (נשלחות בנפרד בצ׳אט)` : null, n ? "" : null,
+  n ? `📷 ${n} תמונות יישלחו בנפרד במייל` : null, n ? "" : null,
   "✔ המחנך/ת מתחייב/ת לשלוח תמונה עם טשטוש פנים, רק לאחר אישור ההורים או בית הספר."].filter(l => l !== null).join("\n");
  $("num").textContent = num; $("sum").textContent = text;
  $("photonote").style.display = n ? "block" : "none";
@@ -901,7 +912,9 @@ $("f").addEventListener("submit", e => {
    $("donehd").textContent = ok ? "✓ הבקשה נשלחה" : "הבקשה עוד לא נשלחה";
    $("sendtxt").textContent = ok ? `הבקשה הגיעה אלינו למייל. נחזור אליכם בהקדם. מספר הבקשה שלכם: ${num}` : `לא הצלחנו לשלוח את הבקשה כרגע. אפשר לשלוח אותה במייל בלחיצה על הכפתור, או להעתיק את הטקסט ולשלוח אותו ל-${FORM_EMAIL}.`;
    $("wa").href = mail; $("wa").removeAttribute("target"); $("wa").style.display = ok ? "none" : "";
-   $("photonote").innerHTML = `<b>יש לכם תמונות?</b> שלחו אותן במייל ל-${FORM_EMAIL}, ובנושא כתבו את מספר הבקשה (${num}). <a href="mailto:${FORM_EMAIL}?subject=${encodeURIComponent("תמונות לבקשה " + num)}">לשליחת התמונות במייל</a>`;
+   const pm = `mailto:${FORM_EMAIL}?subject=${encodeURIComponent("תמונות לבקשה " + num)}`;
+   $("photonote").innerHTML = (n ? `<b>יש לכם ${n} תמונות לשלוח:</b> ` : `<b>תמונות:</b> את התמונה של התלמידים עם הציוד, ותמונות נוספות אם יש, `) + `שלחו במייל בלבד לכתובת <a href="${pm}" dir="ltr">${FORM_EMAIL}</a>, ובנושא כתבו את מספר הבקשה (${num}).`;
+   $("photonote").style.display = "block";
    if (ok) { try { localStorage.removeItem("dt-draft"); } catch(e){} }
    $("f").style.display = "none"; $("done").style.display = "block"; $("done").focus();
   };
