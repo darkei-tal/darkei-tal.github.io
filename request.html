@@ -370,6 +370,19 @@ nav .navsep{width:1px;align-self:stretch;margin:8px 6px;background:var(--line)}
 .faq summary::-webkit-details-marker{display:none}.faq summary::before{content:"+";flex:none;width:26px;height:26px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:800}
 .faq details[open] summary::before{content:"−"}.faq details p{margin:0;padding:0 16px 14px;color:var(--mute)}
 .wbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:14px}.wbtns .btn{min-height:44px}
+.ways{grid-template-columns:minmax(0,1fr)!important}
+.way .pay{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:700px){.way .pay{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.minih{margin:22px 0 10px;font-weight:700;color:var(--ink)}
+.minis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;scroll-margin-top:80px}@media(max-width:700px){.minis{grid-template-columns:minmax(0,1fr)}}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:18px;align-self:start}
+.mini>summary{display:flex;align-items:center;gap:14px;padding:12px 14px;cursor:pointer;list-style:none;min-height:48px}.mini>summary::-webkit-details-marker{display:none}
+.mini .wic{width:48px;height:48px;flex:none;transition:transform .15s}.mini .wic svg{width:28px;height:28px}.mini>summary:hover .wic{transform:scale(1.08)}
+.mini .mt b{display:block;font:700 19px Rubik,Assistant,sans-serif;color:var(--ink)}.mini .mt small{color:var(--mute);font-size:14px}
+.mini[open] .mt small{visibility:hidden}.mini[open]{border-color:var(--gold)}
+.minibody{padding:0 18px 16px}.minibody>p{margin:0;color:var(--mute)}.minibody ul{margin:6px 0 0;padding-inline-start:20px}.minibody li{margin:4px 0}
+@media(prefers-reduced-motion:reduce){.mini .wic{transition:none}}
+.fold:not(.open){display:none}.reqpage #request.fold{display:block}
+.educard[aria-expanded="true"]{outline:3px solid var(--gold);outline-offset:3px}
 .wsmall{font-size:15px;color:var(--mute);margin:12px 0 0!important;border-top:1px solid var(--line);padding-top:10px}
 .way .pay{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.way .pay button{min-height:96px;font-size:16px}
 .way .soon{margin-top:12px;padding:14px 16px;border-width:1.5px;border-radius:14px;max-width:none}.way .soon h3{font-size:18px;margin:0 0 4px}.way .soon p{margin:0;font-size:15px}
@@ -441,7 +454,6 @@ nav .navsep{width:1px;align-self:stretch;margin:8px 6px;background:var(--line)}
   <p style="font:700 19px Rubik,Assistant,sans-serif;color:var(--blue)">כי הדרך של טל ממשיכה דרך המעשים שלנו.</p>
   <!-- קישור לאתר יזכור: להדביק את הכתובת המדויקת בתוך href="..." בשורה הבאה -->
   <p><a href="https://www.izkor.gov.il/%D7%98%D7%9C%20%D7%9E%D7%95%D7%91%D7%A9%D7%95%D7%91%D7%99%D7%A5/en_a363c8437069cacf3dd20afb793c3650" target="_blank" rel="noopener" style="font-weight:700">להיכרות נוספת עם סיפור חייו של טל באתר יזכור ←</a></p>
-  <div class="memory"><h3>הכרתם את טל?</h3><p>נשמח לשמוע זיכרון, סיפור או תמונה שלכם מטל.</p><a href="./#contact" class="btn ghost helpgo" data-msg="נושא: זיכרון מטל&#10;&#10;היי, הכרתי את טל.&#10;&#10;איך הכרנו: ____&#10;הזיכרון או הסיפור שלי: ____&#10;&#10;(אם יש תמונה, צרפו אותה למייל)&#10;&#10;שם: ____&#10;האם מותר לשתף את הסיפור באתר: כן / לא / רק בלי שם">לשיתוף זיכרון מטל</a></div>
   </div>
  </div>
  <div class="mission" id="mission">
@@ -451,8 +463,6 @@ nav .navsep{width:1px;align-self:stretch;margin:8px 6px;background:var(--line)}
   <p>לכל תלמיד ותלמידה יש יכולות ופוטנציאל להצליח, אך לעיתים המציאות הכלכלית והמשפחתית מציבה בפניהם חסמים שאינם קשורים ליכולותיהם. מחסור בתיק, במחשבון או במילון עלול להפוך למכשול של ממש בלמידה ובתחושת השייכות.</p>
   <p>הציוד שאנחנו מעניקים הוא הרבה מעבר לאמצעי לימוד: מסר של אמון, הכרה ביכולותיו של התלמיד והאמונה שיש לו עתיד ושיש מי שרואה אותו ומאמין בו.</p>
   <p class="lead">כי אף תלמיד לא צריך להישאר מאחור בגלל מחסור בציוד לימודי. לכל תלמיד מגיעה הזדמנות שווה ללמוד, להתפתח ולהצליח.</p>
-  <h3>איך אפשר להצטרף לדרך?</h3>
-  <div class="join"><a class="btn main" href="#request">אני מחנך/ת – בקשת ציוד</a><a class="btn gold" href="./#donate">אני רוצה לתרום</a></div>
  </div>
 </div></section>
 
@@ -484,7 +494,7 @@ nav .navsep{width:1px;align-self:stretch;margin:8px 6px;background:var(--line)}
   <li><b>שולחים לנו במייל</b>ואנחנו חוזרים אליכם לתיאום</li>
   <li><b>רואים את התוצאה</b>תמונה מהכיתה עם הציוד, בטשטוש פנים</li>
  </ol>
- <div class="ways" id="help">
+ <div class="ways">
   <div class="way">
    <span class="wic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 41S7 31 7 18a9 9 0 0117-4 9 9 0 0117 4c0 13-17 23-17 23z"/><path d="M24 20v10M19 25h10"/></svg></span>
    <h3>תרומה כספית</h3>
@@ -505,26 +515,25 @@ nav .navsep{width:1px;align-self:stretch;margin:8px 6px;background:var(--line)}
    <p class="wsmall"><b>חברות ועסקים:</b> אפשר לתרום כסף או ציוד, או לאמץ כיתה. הכרה לצורכי מס לפי סעיף 46 תהיה בכפוף להשלמת ההסדרה ולאישור.</p>
    <div class="wbtns"><a href="./#contact" class="btn ghost helpgo" data-msg="נושא: תרומה מחברה או מעסק&#10;&#10;היי, אנחנו חברה / עסק ונשמח לתרום למיזם דרכי טל.&#10;&#10;שם החברה: ____&#10;סוג התרומה (כסף, ציוד או אימוץ כיתה): ____&#10;האם חשובה לכם הכרה לצורכי מס לפי סעיף 46: ____&#10;&#10;שם איש/אשת קשר: ____&#10;טלפון: ____">פנייה של חברה או עסק</a></div>
   </div>
-  <div class="way">
-   <span class="wic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18a6 6 0 016-6h12a6 6 0 016 6v22H12z"/><path d="M19 12V8h10v4M12 26h24M21 26v5h6v-5"/></svg></span>
-   <h3>תרומת ציוד</h3>
+ </div>
+ <p class="minih">ויש עוד דרכים לעזור:</p>
+ <div class="minis" id="help">
+  <details class="mini"><summary><span class="wic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18a6 6 0 016-6h12a6 6 0 016 6v22H12z"/><path d="M19 12V8h10v4M12 26h24M21 26v5h6v-5"/></svg></span><span class="mt"><b>תרומת ציוד</b><small>לחצו לפירוט</small></span></summary><div class="minibody">
    <p>חדש, או יד שנייה במצב טוב:</p>
    <ul>
     <li><b>מחשבים וציוד טכנולוגי</b>, גם מחברות שהתחדשו בציוד, נסגרו או כבר לא זקוקות לו.</li>
     <li><b>ציוד לימודי:</b> מחשבון, מילונית, תיק, ערכת כתיבה וציוד לטיול השנתי.</li>
    </ul>
    <div class="wbtns"><a href="./#contact" class="btn gold helpgo" data-msg="נושא: תרומת מחשבים וציוד טכנולוגי&#10;&#10;היי, אשמח לתרום מחשבים / ציוד טכנולוגי.&#10;&#10;מה יש לתרום (סוג, כמות ומצב): ____&#10;איפה הציוד נמצא: ____&#10;שם החברה או התורם/ת: ____&#10;&#10;שם איש/אשת קשר: ____&#10;טלפון: ____">תרומת מחשבים</a><a href="./#contact" class="btn ghost helpgo" data-msg="נושא: תרומת ציוד לימודי&#10;&#10;היי, אשמח לתרום ציוד לימודי.&#10;&#10;מה אני רוצה לתרום (סוג וכמות): ____&#10;חדש או יד שנייה: ____&#10;איפה אפשר לאסוף: ____&#10;&#10;שם: ____&#10;טלפון: ____">תרומת ציוד לימודי</a></div>
-  </div>
-  <div class="way">
-   <span class="wic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="16" width="26" height="16" rx="2"/><path d="M30 21h8l6 6v5H30"/><circle cx="13" cy="35" r="4"/><circle cx="36" cy="35" r="4"/></svg></span>
-   <h3>התנדבות</h3>
+  </div></details>
+  <details class="mini"><summary><span class="wic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="16" width="26" height="16" rx="2"/><path d="M30 21h8l6 6v5H30"/><circle cx="13" cy="35" r="4"/><circle cx="36" cy="35" r="4"/></svg></span><span class="mt"><b>התנדבות</b><small>לחצו לפירוט</small></span></summary><div class="minibody">
    <p>הזמן שלכם שווה ציוד בכיתה:</p>
    <ul>
     <li><b>שינוע:</b> יש לכם רכב? עזרו להוביל ציוד ממקום למקום.</li>
     <li><b>עזרה לוגיסטית:</b> ארגון, אריזה ותיאום משלוחים, לפי הצרכים של המיזם.</li>
    </ul>
    <div class="wbtns"><a href="./#contact" class="btn gold helpgo" data-msg="נושא: התנדבות לשינוע ציוד&#10;&#10;היי, אשמח לעזור לכם בשינוע ציוד.&#10;&#10;אני נוסע/ת בדרך כלל מ־____ ל־____&#10;בימים: ____  בשעה: ____&#10;סוג הרכב: ____&#10;&#10;שם: ____&#10;טלפון: ____">התנדבות לשינוע</a><a href="./#contact" class="btn ghost helpgo" data-msg="נושא: עזרה לוגיסטית&#10;&#10;היי, אשמח לעזור לכם בעזרה לוגיסטית.&#10;&#10;במה אני יכול/ה לעזור (ארגון, אריזה, תיאום משלוחים): ____&#10;זמינות (ימים ושעות): ____&#10;אזור מגורים: ____&#10;&#10;שם: ____&#10;טלפון: ____">עזרה לוגיסטית</a></div>
-  </div>
+  </div></details>
  </div>
 
  <div class="gal" id="gal">
@@ -544,13 +553,13 @@ nav .navsep{width:1px;align-self:stretch;margin:8px 6px;background:var(--line)}
  <h2>למחנכים</h2>
  <p class="lead2">שלושה שירותים למחנכים ולמחנכות בכיתות לנוער בסיכון. כולם בחינם.</p>
  <div class="educards">
-  <a class="educard" href="#request"><span class="freetag">בחינם</span><b>בקשת ציוד לכיתה</b><span>למחנכי כיתות אגף שחר: מחשבון, ספר לימוד, תיק ועוד ציוד לימודי, שנשלח בדואר ישירות לכיתה.</span><em>לבקשת ציוד ←</em></a>
-  <a class="educard" href="./#kit"><span class="freetag">בחינם</span><b>ערכת המחנך</b><span>כלים, נהלים והודעות מוכנות לעבודה עם נוער בסיכון: איתור, התערבות ומעקב.</span><em>למעבר לערכה ←</em></a>
-  <a class="educard" href="./#generator"><span class="freetag">בחינם</span><b>מחולל השקופיות</b><span>מצגת לישיבה פדגוגית ודף אישי לכל תלמיד, ישירות מקובץ האקסל.</span><em>למעבר למחולל ←</em></a>
+  <a class="educard" href="#request" aria-controls="request" aria-expanded="false"><span class="freetag">בחינם</span><b>בקשת ציוד לכיתה</b><span>למחנכי כיתות אגף שחר: מחשבון, ספר לימוד, תיק ועוד ציוד לימודי, שנשלח בדואר ישירות לכיתה.</span><em>לבקשת ציוד ←</em></a>
+  <a class="educard" href="./#kit" aria-controls="kit" aria-expanded="false"><span class="freetag">בחינם</span><b>ערכת המחנך</b><span>כלים, נהלים והודעות מוכנות לעבודה עם נוער בסיכון: איתור, התערבות ומעקב.</span><em>למעבר לערכה ←</em></a>
+  <a class="educard" href="./#generator" aria-controls="generator" aria-expanded="false"><span class="freetag">בחינם</span><b>מחולל השקופיות</b><span>מצגת לישיבה פדגוגית ודף אישי לכל תלמיד, ישירות מקובץ האקסל.</span><em>למעבר למחולל ←</em></a>
  </div>
 </div></section>
 
-<section class="band soft" id="request"><div class="wrap fwrap">
+<section class="band soft fold" id="request"><div class="wrap fwrap">
  <div class="fside">
   <span class="eyebrow">למחנכים ולמחנכות</span>
   <h2>בקשת ציוד לכיתה</h2>
@@ -624,7 +633,7 @@ nav .navsep{width:1px;align-self:stretch;margin:8px 6px;background:var(--line)}
  </div>
 </div></section>
 
-<section class="band" id="kit"><div class="wrap">
+<section class="band fold" id="kit"><div class="wrap">
  <h2>ערכת המחנך – כוננות עם שחר</h2>
   <div class="duo solo">
   <div class="duocard" id="lock">
@@ -682,7 +691,7 @@ nav .navsep{width:1px;align-self:stretch;margin:8px 6px;background:var(--line)}
   <div id="kpanel" role="tabpanel" tabindex="0"></div>
  </div>
 </div></section>
-<section class="band soft" id="generator"><div class="wrap">
+<section class="band soft fold" id="generator"><div class="wrap">
  <h2>מחולל השקופיות לישיבות פדגוגיות</h2>
  <div class="duo solo">
   <div class="duocard" id="tool" hidden>
@@ -799,6 +808,12 @@ nav .navsep{width:1px;align-self:stretch;margin:8px 6px;background:var(--line)}
 <script>(()=>{const r=document.querySelector(".road"),svg=r&&r.querySelector("svg"),p=svg&&svg.querySelector(".trail"),src=document.querySelector(".logo img");if(!p||!src||!svg.getCurrentTime)return;const img=document.createElement("img");img.className="roadlogo";img.alt="";img.src=src.src;r.appendChild(img);const L=p.getTotalLength(),D=6.5,K=.77;const step=()=>{const t=svg.getCurrentTime()%D,f=Math.min(t/(D*K),1),pt=p.getPointAtLength(f*L),b=svg.getBoundingClientRect(),rb=r.getBoundingClientRect();if(b.width){img.style.left=(b.left-rb.left+pt.x/1000*b.width)+"px";img.style.top=(b.top-rb.top+pt.y/90*b.height)+"px"}requestAnimationFrame(step)};step()})();</script>
 <div class="vidmodal" id="vidmodal" hidden role="dialog" aria-modal="true" aria-label="סרטון הסבר על המחולל"><div class="vidbox"><button type="button" class="vidclose" id="vidclose" aria-label="סגירת הסרטון">✕ סגירה</button><iframe id="vidframe" title="סרטון הסבר: איך עובד המחולל" allow="autoplay"></iframe></div></div>
 <script>(()=>{const m=document.getElementById("vidmodal"),f=document.getElementById("vidframe"),o=document.getElementById("vidopen");if(!o)return;const close=()=>{m.hidden=true;f.removeAttribute("src");document.body.style.overflow="";o.focus()};o.addEventListener("click",()=>{f.src="https://darkei-tal.github.io/kvunot/demo.html";m.hidden=false;document.body.style.overflow="hidden";document.getElementById("vidclose").focus()});document.getElementById("vidclose").addEventListener("click",close);m.addEventListener("click",e=>{if(e.target===m)close()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!m.hidden)close()})})();</script>
+<script>(()=>{const ids=["request","kit","generator"],sec=id=>document.getElementById(id);
+const show=(id,scroll)=>{ids.forEach(x=>{const s=sec(x);if(s)s.classList.toggle("open",x===id)});document.querySelectorAll(".educard").forEach(c=>c.setAttribute("aria-expanded",String(c.getAttribute("aria-controls")===id)));if(scroll){const s=sec(id);if(s)s.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}};
+const owner=hash=>{const el=hash&&hash.length>1&&document.getElementById(hash.slice(1));if(!el)return null;const s=el.closest("section.fold");return s&&ids.includes(s.id)?s.id:null};
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=owner(a.getAttribute("href"));if(!id)return;e.preventDefault();show(id,true);history.replaceState(null,"",a.getAttribute("href"))},true);
+const fromHash=()=>{const id=owner(location.hash);if(id)show(id,true)};window.addEventListener("hashchange",fromHash);fromHash();
+window.__openFold=id=>show(id,false);})();</script>
 <div class="dock" id="dock"><a class="btn gold" href="./#donate">תרמו לדרכי טל</a></div>
 
 <script>
