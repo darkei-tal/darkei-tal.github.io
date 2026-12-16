@@ -1025,6 +1025,8 @@ const secHTML = (sec, q, ch, key) => {
   + (pr ? `<details class="kgrp"${o}><summary><h4>במקום… נגיד… (${pr.r.length})</h4></summary><table class="pairs"><thead><tr><th>${pr.a}…</th><th>${pr.b}…</th></tr></thead><tbody>${pr.r.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</tbody></table></details>` : "")
   + (m.length ? `<details class="kgrp"${o}><summary><h4>הודעות מוכנות לשליחה (${m.length})</h4></summary><div class="msgs">${m.map(x => { kmsgs.push(x[1]); return `<details class="msg"${o}><summary><b>${x[0]}</b></summary><p>${x[1]}</p><button type="button" data-m="${kmsgs.length-1}">העתקה</button></details>`; }).join("")}</div></details>` : "") + `</div></details>`;
 };
+/* "שלושה שלבים מרכזיים" מוצג בתוך הפרק "פתיחת שנה" */
+const KCYCLE = (() => { const t = [...document.querySelectorAll("#kitbody details.ksec>summary>h3")].find(x => x.textContent.startsWith("שלושה שלבים מרכזיים")); if (!t) return null; const d = t.closest("details"); d.remove(); return d; })();
 const krender = () => {
  const q = $("kq").value.trim().toLowerCase(); kmsgs = [];
  ktabsRender(q);
@@ -1033,6 +1035,7 @@ const krender = () => {
  if (q) { h = KIT.map(c => c.s.map((sec,i) => secHTML(sec,q,c.t,c.id+":"+i)).join("")).join("") || `<p class="note" style="margin-top:20px">לא נמצא בערכה. נסו מילה אחרת.</p>`; }
  else { const c = KIT.find(c => c.id === kcur); h = `<div class="kchead"><p class="kintro">${c.d}</p><button type="button" class="kprint" data-printch="${c.id}">🖨 הדפסת כל הפרק</button></div>` + c.s.map((sec,i) => secHTML(sec,"",null,c.id+":"+i)).join(""); }
  $("kpanel").innerHTML = h;
+ if (!q && kcur === "open" && KCYCLE) $("kpanel").querySelector(".kchead").after(KCYCLE);
  $("kall").textContent = q ? "סגירת הכול" : "פתיחת הכול";
 };
 const openKit = async () => {
