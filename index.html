@@ -107,11 +107,11 @@ nav .give:hover{background:#f0b947}
 @keyframes hl1{0%,7%{transform:none;box-shadow:none}11%,21%{transform:scale(1.22);box-shadow:0 0 0 8px rgba(230,169,46,.35)}28%,100%{transform:none;box-shadow:none}}
 @keyframes hl2{0%,32%{transform:none;box-shadow:none}38%,48%{transform:scale(1.22);box-shadow:0 0 0 8px rgba(230,169,46,.35)}56%,100%{transform:none;box-shadow:none}}
 @keyframes hl3{0%,60%{transform:none;box-shadow:none}65%,92%{transform:scale(1.22);box-shadow:0 0 0 8px rgba(230,169,46,.35)}100%{transform:none;box-shadow:none}}
-@media(max-width:600px){.how .stop b{animation:none}}
+
 @media(prefers-reduced-motion:reduce){.how .stop b{animation:none}.road .mover,.road .trail{display:none}}
 .stop:not(:last-child)::after{content:"";position:absolute;top:24px;left:calc(-50% + 28px);width:calc(100% - 62px);height:4px;border-radius:2px;background:repeating-linear-gradient(90deg,var(--gold) 0 12px,transparent 12px 18px)}
 .stop:not(:last-child)::before{content:"";position:absolute;top:16px;left:calc(-50% + 16px);width:0;height:0;border-style:solid;border-width:10px 16px 10px 0;border-color:transparent var(--gold) transparent transparent}
-@media(max-width:600px){.stop:not(:last-child)::before{display:none}.stop:not(:last-child)::after{position:static;display:block;width:0;height:0;margin:16px auto 4px;border-radius:0;background:none;border-style:solid;border-width:16px 12px 0 12px;border-color:var(--gold) transparent transparent transparent}}
+@media(max-width:600px){.stops{gap:10px}.stop p{font-size:14.5px;line-height:1.45}.stop b{width:42px;height:42px;font-size:18px;border-width:3px;margin-bottom:8px}.stop:not(:last-child)::after{top:19px;left:calc(-50% + 22px);width:calc(100% - 46px);height:3px}.stop:not(:last-child)::before{top:12px;left:calc(-50% + 12px);border-width:8px 12px 8px 0}}
 /* donate */
 .donate{background:linear-gradient(180deg,var(--soft),var(--bg))}
 .dhead{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:end}
@@ -328,7 +328,7 @@ footer p{margin:12px auto 0}
 .dock{position:fixed;inset:auto 12px 12px 12px;z-index:8;display:none}
 .dock a{width:100%;box-shadow:0 14px 30px -10px rgba(0,0,0,.45)}
 @media(max-width:900px){.hgrid,.tm,.dhead,.fwrap{grid-template-columns:minmax(0,1fr)}.logo{width:min(78%,320px);order:-1}.fside{position:static}.pay{grid-template-columns:repeat(2,minmax(0,1fr))}.buys{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}.stats,.trust,.phases{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.stops{grid-template-columns:minmax(0,1fr)}.road svg{display:none}.grid2{grid-template-columns:minmax(0,1fr)}nav .wrap{gap:2px}nav a:not(.give){padding:0 6px;font-size:14.5px}nav .give{padding:0 12px;font-size:15px}.dock.show{display:block}.lock{grid-template-columns:minmax(0,1fr)}.lock svg{display:none}body{padding-bottom:70px}}
+@media(max-width:600px){.road svg{height:54px}.grid2{grid-template-columns:minmax(0,1fr)}nav .wrap{gap:2px}nav a:not(.give){padding:0 6px;font-size:14.5px}nav .give{padding:0 12px;font-size:15px}.lock{grid-template-columns:minmax(0,1fr)}.lock svg{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 nav .navsep{width:1px;align-self:stretch;margin:8px 6px;background:var(--line)}
@@ -349,7 +349,7 @@ nav .navsep{width:1px;align-self:stretch;margin:8px 6px;background:var(--line)}
 .help{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:16px;padding:18px}
 .help .ic{font-size:30px;line-height:1}.help b{font:700 19px Rubik,Assistant,sans-serif}.help p{margin:0;color:var(--mute)}.help a{margin-top:auto;padding-top:6px;font-weight:700;color:var(--blue);min-height:44px;display:inline-flex;align-items:center}
 @media(max-width:760px){.educards{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){nav .navsep,nav a[href="#mission"],nav a[href="#donate"],nav a[href="#request"],nav a[href="https://darkei-tal.github.io/kvunot/"],nav a[href="#contact"]{display:none}}
+@media(max-width:600px){nav .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:6px 12px;gap:0}nav .wrap::-webkit-scrollbar{display:none}nav a{flex:none;white-space:nowrap}nav .navsep{margin:8px 4px}nav .give{position:sticky;left:0;margin-inline-start:10px;box-shadow:10px 0 0 0 var(--bg)}}
 #mailtpl{white-space:pre-wrap;background:#fff;color:#11204a;border-radius:12px;padding:12px 14px;font:15px/1.6 Assistant,sans-serif;margin:10px 0 0;max-height:260px;overflow:auto}
 
 .ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px;scroll-margin-top:80px}
