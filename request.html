@@ -124,6 +124,17 @@ nav .give:hover{background:#f0b947}
 .pay button:disabled,.pay button[aria-disabled="true"]{opacity:.5;filter:grayscale(1);cursor:not-allowed;transform:none;box-shadow:none;background:var(--bg);color:var(--ink);border-color:var(--line);border-style:dashed}
 .pay button:disabled small{color:var(--mute)}
 .pay svg{width:46px;height:46px}
+.flow{display:flex;align-items:center;justify-content:center;gap:clamp(8px,3vw,30px);margin:16px 0 18px;padding:18px 12px 14px;border-radius:18px;background:linear-gradient(135deg,#fff6e3,#eef3ff);border:1px solid #f1e2bf;overflow:hidden}
+.fcoin svg{display:block;width:clamp(58px,9vw,78px);height:auto;animation:coinflip 2s ease-in-out infinite;filter:drop-shadow(0 6px 8px rgba(160,105,10,.35))}
+@keyframes coinflip{0%,100%{transform:translateY(0) scaleX(1)}25%{transform:translateY(-6px) scaleX(.12)}50%{transform:translateY(-10px) scaleX(1)}75%{transform:translateY(-6px) scaleX(.12)}}
+.farrow{width:clamp(56px,13vw,120px);height:24px;color:var(--gold);flex:none}
+.fdash{animation:fdash .9s linear infinite}@keyframes fdash{to{stroke-dashoffset:-24}}
+.fitems{position:relative;width:clamp(84px,12vw,104px);height:clamp(104px,15vw,124px);flex:none}
+.fit{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:4px;opacity:0;animation:fswap 8s infinite}
+.fit svg{width:100%;height:auto;filter:drop-shadow(0 6px 8px rgba(15,35,80,.25))}.fit span{font:700 14px Rubik,Assistant,sans-serif;color:var(--ink);white-space:nowrap}
+.fit:nth-child(2){animation-delay:2s}.fit:nth-child(3){animation-delay:4s}.fit:nth-child(4){animation-delay:6s}
+@keyframes fswap{0%{opacity:0;transform:scale(.3) rotate(-14deg)}6%{opacity:1;transform:scale(1.08) rotate(3deg)}10%,22%{opacity:1;transform:scale(1) rotate(0)}26%,100%{opacity:0;transform:scale(.3) rotate(10deg)}}
+@media(prefers-reduced-motion:reduce){.fcoin svg,.fdash,.fit{animation:none}.fit:first-child{opacity:1}}
 .pay.one{grid-template-columns:minmax(0,1fr)!important}.pay.one button:not(:disabled){background:var(--navy);color:#fff;border-color:var(--navy)}.pay.one button:not(:disabled) small{color:#c8d6f3}.pay.one button:not(:disabled):hover{border-color:var(--gold)}.taxnote{font-size:14px;color:var(--mute);margin:10px 0 0}
 .pay small{font:400 14px Assistant,sans-serif;color:var(--mute)}.pay .top small{color:#c8d6f3}
 #paymsg{min-height:1.6em;font-weight:700;color:var(--blue);margin-top:12px}
@@ -476,6 +487,11 @@ nav .navsep{width:1px;align-self:stretch;margin:8px 6px;background:var(--line)}
    <span class="wic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 41S7 31 7 18a9 9 0 0117-4 9 9 0 0117 4c0 13-17 23-17 23z"/><path d="M24 20v10M19 25h10"/></svg></span>
    <h3>תרומה כספית</h3>
    <p>כל תרומה הופכת לציוד לימודי שנשלח ישירות לכיתה.</p>
+  <div class="flow" aria-hidden="true">
+   <div class="fcoin"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#e6a92e"/><circle cx="32" cy="32" r="22.5" fill="#f3c35a" stroke="#fff" stroke-opacity=".7" stroke-width="2"/><text x="32" y="42" text-anchor="middle" font-family="Rubik,Arial,sans-serif" font-size="27" font-weight="800" fill="#7a4b00">₪</text></svg></div>
+   <svg class="farrow" viewBox="0 0 120 24"><path class="fdash" d="M112 12H16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"/><path d="M24 3L12 12l12 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   <div class="fitems"><div class="fit"><svg viewBox="0 0 64 64"><rect x="13" y="5" width="38" height="54" rx="7" fill="#0f2350"/><rect x="18" y="10" width="28" height="12" rx="2.5" fill="#bdf0d3"/><g fill="#0f2350"><rect x="30" y="13.5" width="3" height="5" rx=".8"/><rect x="35" y="13.5" width="3" height="5" rx=".8"/><rect x="40" y="13.5" width="3" height="5" rx=".8"/></g><g fill="#fff" fill-opacity=".85"><rect x="18" y="27" width="7" height="6" rx="1.5"/><rect x="28.5" y="27" width="7" height="6" rx="1.5"/><rect x="18" y="36" width="7" height="6" rx="1.5"/><rect x="28.5" y="36" width="7" height="6" rx="1.5"/><rect x="18" y="45" width="7" height="6" rx="1.5"/><rect x="28.5" y="45" width="7" height="6" rx="1.5"/></g><rect x="39" y="27" width="7" height="24" rx="1.5" fill="#e6a92e"/></svg><span>מחשבון</span></div><div class="fit"><svg viewBox="0 0 64 64"><path d="M6 15c9-5 18-5 26 1v39c-8-6-17-6-26-1z" fill="#2f5fb3"/><path d="M58 15c-9-5-18-5-26 1v39c8-6 17-6 26-1z" fill="#3d74d1"/><path d="M11 22c6-2 11-2 16 1M11 29c6-2 11-2 16 1M11 36c6-2 11-2 16 1M37 23c5-3 10-3 16-1M37 30c5-3 10-3 16-1M37 37c5-3 10-3 16-1" stroke="#fff" stroke-opacity=".75" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>ספרי לימוד</span></div><div class="fit"><svg viewBox="0 0 64 64"><path d="M24 14v-4a8 8 0 0116 0v4" fill="none" stroke="#0f2350" stroke-width="4"/><rect x="12" y="13" width="40" height="46" rx="12" fill="#0f2350"/><rect x="19" y="35" width="26" height="17" rx="5" fill="#e6a92e"/><path d="M19 42h26" stroke="#0f2350" stroke-width="2"/><circle cx="32" cy="24" r="3" fill="#fff" fill-opacity=".6"/></svg><span>תיק</span></div><div class="fit"><svg viewBox="0 0 64 64"><g transform="rotate(-40 32 32)"><rect x="25" y="6" width="14" height="38" fill="#e6a92e"/><rect x="25" y="6" width="14" height="7" rx="2" fill="#f08a8a"/><rect x="25" y="12" width="14" height="3" fill="#c9ced9"/><path d="M25 44h14l-7 14z" fill="#f6d9a8"/><path d="M29.6 53.3h4.8L32 58z" fill="#0f2350"/><path d="M32 6v38" stroke="#c98a14" stroke-width="1.5"/></g></svg><span>ציוד כתיבה</span></div></div>
+  </div>
   <div class="soon" id="paysoon" hidden>
    <h3>התרומות ייפתחו בקרוב</h3>
    <p>אנחנו בתהליך הסדרה כך שהתרומות יוכרו לצורכי מס לפי סעיף 46. ברגע שהתהליך יושלם, יופיעו כאן כל דרכי התרומה.</p>
