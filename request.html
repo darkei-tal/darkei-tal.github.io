@@ -124,6 +124,7 @@ nav .give:hover{background:#f0b947}
 .pay button:disabled,.pay button[aria-disabled="true"]{opacity:.5;filter:grayscale(1);cursor:not-allowed;transform:none;box-shadow:none;background:var(--bg);color:var(--ink);border-color:var(--line);border-style:dashed}
 .pay button:disabled small{color:var(--mute)}
 .pay svg{width:46px;height:46px}
+.pay.one{grid-template-columns:minmax(0,1fr)!important}.pay.one button:not(:disabled){background:var(--navy);color:#fff;border-color:var(--navy)}.pay.one button:not(:disabled) small{color:#c8d6f3}.pay.one button:not(:disabled):hover{border-color:var(--gold)}.taxnote{font-size:14px;color:var(--mute);margin:10px 0 0}
 .pay small{font:400 14px Assistant,sans-serif;color:var(--mute)}.pay .top small{color:#c8d6f3}
 #paymsg{min-height:1.6em;font-weight:700;color:var(--blue);margin-top:12px}
 #bankbox{display:none;margin-top:14px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:20px;max-width:560px}
@@ -487,9 +488,10 @@ nav .navsep{width:1px;align-self:stretch;margin:8px 6px;background:var(--line)}
   <div class="pay" id="pay">
    <button type="button" class="top" data-p="card" hidden><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><rect x="5" y="11" width="38" height="26" rx="4"/><path d="M5 19h38M11 30h10"/></svg>כרטיס אשראי<small>דרך דף תרומה</small></button>
    <button type="button" data-p="bit" hidden><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><rect x="14" y="4" width="20" height="40" rx="4"/><path d="M21 38h6M19 18l5 5 5-5"/></svg>ביט<small>מהטלפון, בשנייה</small></button>
-   <button type="button" data-p="paybox" hidden><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><path d="M8 18l16-9 16 9v20H8z"/><path d="M17 38V26h14v12"/></svg>פייבוקס<small>גם לקבוצות</small></button>
+   <button type="button" data-p="paybox" hidden><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><path d="M8 18l16-9 16 9v20H8z"/><path d="M17 38V26h14v12"/></svg>פייבוקס<small>לחצו לתרומה</small></button>
    <button type="button" data-p="bank" hidden><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 18L24 8l18 10M10 20v16M19 20v16M29 20v16M38 20v16M6 40h36"/></svg>העברה בנקאית<small>פרטי חשבון</small></button>
   </div>
+  <p class="taxnote">אנחנו בתהליך הסדרה להכרה בתרומות לפי סעיף 46. עד להשלמת התהליך, התרומות עדיין אינן מוכרות לצורכי מס.</p>
   <p id="paymsg" aria-live="polite"></p>
   <div id="bankbox"><dl id="bankdl"></dl><button class="btn ghost" type="button" id="bankcopy">העתקת פרטי החשבון</button> <button class="btn ghost" type="button" id="bankclose">סגירה ✕</button></div>
   </div>
@@ -686,7 +688,7 @@ nav .navsep{width:1px;align-self:stretch;margin:8px 6px;background:var(--line)}
   <details><summary>כמה זה עולה למחנך או לבית הספר?</summary><p>כלום. הציוד, ערכת המחנך ומחולל השקופיות ניתנים בחינם.</p></details>
   <details><summary>מה קורה אחרי ששולחים בקשה, ומתי הציוד מגיע?</summary><p>הבקשה מגיעה אלינו למייל, אנחנו חוזרים אליכם לתיאום, והציוד נשלח בדואר בהקדם האפשרי. אספקת הציוד תלויה בהיקף התרומות, ולכן איננו יכולים להתחייב לספק כל בקשה. אנחנו מתעדפים את הבקשות לפי מידת החשיבות שלהן.</p></details>
   <details><summary>הכסף עובר לתלמידים?</summary><p>לא. אנחנו קונים בדיוק את מה שהמחנך ביקש ושולחים לכיתה.</p></details>
-  <details><summary>האם התרומה מוכרת לצורכי מס?</summary><p>אנחנו בתהליך הסדרה להכרה לפי סעיף 46. ההכרה תהיה בכפוף להשלמת ההסדרה ולאישור. בינתיים התרומות הכספיות עוד לא פתוחות, ואפשר לתרום ציוד או להתנדב.</p></details>
+  <details><summary>האם התרומה מוכרת לצורכי מס?</summary><p>אנחנו בתהליך הסדרה להכרה לפי סעיף 46. ההכרה תהיה בכפוף להשלמת ההסדרה ולאישור. עד אז, התרומות עדיין אינן מוכרות לצורכי מס.</p></details>
   <details><summary>אפשר לתרום ציוד יד שנייה?</summary><p>כן, כל עוד הוא במצב טוב. גם מחשבים וציוד טכנולוגי מחברות שהתחדשו או כבר לא זקוקות להם. <a href="./#help">מה אנחנו מחפשים עכשיו</a></p></details>
   <details><summary>למה מבקשים תמונה מהכיתה?</summary><p>כדי להראות לתורמים לאן הגיע הציוד. התמונה נשלחת רק אחרי אישור של ההורים או של בית הספר, עם טשטוש פנים ובלי פרטים מזהים. אפשר לבקש בכל עת להסיר תמונה.</p></details>
   <details><summary>מה קורה עם המידע שאני ממלא בטופס?</summary><p>הוא משמש רק לטיפול בבקשה ולמשלוח הציוד. כל הפרטים ב<button type="button" class="linkbtn" data-open="privacy">מדיניות הפרטיות</button>.</p></details>
@@ -789,7 +791,7 @@ const TOOL_URL = "https://darkei-tal.github.io/kvunot/";   // קישור למח�
 const PAY = {
  card: "",                      // קישור לדף תרומה באשראי (נדרים פלוס / Grow / PayPal וכו׳)
  bit: "",                       // קישור ביט
- paybox: "",                    // קישור לקבוצת פייבוקס
+ paybox: "https://links.payboxapp.com/Zfrtt6wVh9b", // קישור לקבוצת פייבוקס
  bank: {name:"", bank:"", branch:"", account:""}
 };
 const STATS = { months:[], rows:[] };   // נתונים אמיתיים בלבד, לדוגמה: months:["דצמ׳"], rows:[["בתי ספר שקיבלו ציוד",[1]]]
@@ -836,6 +838,9 @@ $("bankcopy").addEventListener("click", () => { const t = bankFields.map(([l,k])
  /* כפתור הופך לפעיל אוטומטית ברגע שממלאים לו קישור/פרטים ב-PAY למעלה */
  btns.forEach(b => { const on = has(b.dataset.p); b.hidden = false; b.disabled = !on; b.setAttribute("aria-disabled", on ? "false" : "true"); if (!on) b.title = "בקרוב"; });
  const any = btns.some(b => !b.disabled);
+ /* כשיש דרך תשלום פעילה, מסתירים את אלה שעדיין לא פעילות */
+ if (any) btns.forEach(b => { if (b.disabled) b.hidden = true; });
+ if (btns.filter(b => !b.hidden).length === 1) $("pay").classList.add("one");
  $("pay").hidden = false; $("paysoon").hidden = any;
  /* סכומים מוכנים: פעילים רק כשיש לפחות דרך תשלום פעילה */
  const ab = [...document.querySelectorAll("#amts button")];
